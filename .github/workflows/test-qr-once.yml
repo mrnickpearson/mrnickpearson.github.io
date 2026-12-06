@@ -1,0 +1,19 @@
+# Temporary check that the ADD SCULPTURE QR maker works. Deleted after it runs.
+name: Test QR maker (temporary)
+on:
+  push:
+    paths: ['.github/workflows/test-qr-once.yml']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow qrcode opencv-python-headless
+      - run: |
+          cd sculptures-test/tools
+          python3 -c "
+          import add_sculpture as A, cv2
+          A.make_qr('MET-GIRAFFE-A','/tmp/qr.png')
+          img=cv2.imread('/tmp/qr.png'); v,_,_=cv2.QRCodeDetector().detectAndDecode(img)
+          print('DECODED:',v); assert v=='https://mrnickpearson.com/sculptures?id=MET-GIRAFFE-A'
+          "

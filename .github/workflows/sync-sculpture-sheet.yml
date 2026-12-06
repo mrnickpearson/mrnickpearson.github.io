@@ -1,0 +1,49 @@
+# ======================================================================
+# HOURLY: copy the Google Sheet "MrNickPearsonCom Sculpture Master Sheet"
+# into the test site's data file (sculptures-test/data/site-data.json).
+#
+# The sheet's web address lives in sculptures-test/data/sheet-source.txt
+# (one line). While that file is empty, this job does nothing.
+# Only commits when something in the sheet actually changed.
+# Run it straight away from the Actions tab: "Sync sculpture sheet" > Run.
+# ======================================================================
+name: Sync sculpture sheet
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sync-sculpture-sheet
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and check the sheet data
+        run: |
+          set -e
+          URL=$(tr -d ' \r\n' < sculptures-test/data/sheet-source.txt || true)
+          if [ -z "$URL" ]; then echo "No sheet address yet. Nothing to do."; exit 0; fi
+          curl -fsSL "$URL" -o /tmp/new.json
+          python3 - <<'PY'
+          import json, sys
+          new = json.load(open('/tmp/new.json'))
+          if not isinstance(new.get('pieces'), list) or 'settings' not in new:
+              sys.exit('Sheet data looks wrong, site left as it was.')
+          path = 'sculptures-test/data/site-data.json'
+          try: old = json.load(open(path))
+          except Exception: old = {}
+          strip = lambda d: {k: v for k, v in d.items() if k != 'updated'}
+          if strip(old) == strip(new):
+              print('No changes in the sheet.')
+          else:
+              json.dump(new, open(path, 'w'), indent=2, ensure_ascii=False)
+              print('Site data updated from the sheet.')
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "Nick Pearson"
+          git config user.email "mrnickpearson+github@gmail.com"
+          git add sculptures-test/data/site-data.json
+          git diff --cached --quiet || (git commit -m "Test site: data updated from the master sheet" && git push)

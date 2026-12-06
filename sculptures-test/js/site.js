@@ -35,9 +35,20 @@
 
   /* ---------- 2. LOAD DATA ---------- */
   var DATA = null;
-  fetch('data/site-data.json?v=' + Date.now())
-    .then(function (r) { return r.json(); })
-    .then(function (d) { DATA = d; start(); })
+  var bust = '?v=' + Date.now();
+  Promise.all([
+    fetch('data/site-data.json' + bust).then(function (r) { return r.json(); }),
+    // photos.json is written by the ADD SCULPTURE tool: { "CODE": ["img/CODE-1.webp", ...] }
+    fetch('data/photos.json' + bust).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+  ])
+    .then(function (res) {
+      DATA = res[0];
+      var map = res[1] || {};
+      (DATA.pieces || []).forEach(function (p) {
+        if ((!p.photos || !p.photos.length) && map[p.code]) p.photos = map[p.code]; // sheet photos win, tool photos fill gaps
+      });
+      start();
+    })
     .catch(function () {
       document.getElementById('grid').innerHTML = '<p class="empty-note">The sculptures could not load. Please refresh the page.</p>';
     });
