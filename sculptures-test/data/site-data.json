@@ -1,0 +1,146 @@
+{
+  "_README": "This file is the website's data. On the finished system it is rebuilt every hour from the Google Sheet 'MrNickPearsonCom Sculpture Master Sheet', so edit the sheet, not this file. Until the sheet link is switched on, this file can be edited by hand. Keep the same layout: every piece is one block in 'pieces'.",
+  "updated": "2026-12-06",
+
+  "settings": {
+    "termsVersion": "T1-2026-12-06",
+    "recordUrl": "",
+    "formspree": {
+      "purchase": "meaejvzl",
+      "commission": "mvkzpdqd",
+      "booking": "meaejvzl",
+      "contact": "meaejvzl"
+    },
+    "links": {
+      "instagram":   { "on": false, "label": "Instagram @MrNickPearson", "url": "https://www.instagram.com/MrNickPearson" },
+      "facebook":    { "on": true,  "label": "Facebook", "url": "https://www.facebook.com/MrNickPearsonCom" },
+      "googlemaps":  { "on": true,  "label": "Google Maps", "url": "https://maps.app.goo.gl/Y3ozwFG9ky6ffvCz9" },
+      "what3words":  { "on": true,  "label": "///wonderfully.solid.asking", "url": "https://what3words.com/wonderfully.solid.asking" },
+      "osPortfolio": { "on": true,  "label": "My Open Studios portfolio", "url": "https://www.open-studios.org.uk/portfolio-2027/nicholas-pearson/" },
+      "osEntry":     { "on": true,  "label": "Directions and visit details", "url": "https://www.open-studios.org.uk/entry-2027/nicholas-pearson/" }
+    },
+    "banner": "Open Studios 8 to 16 May 2027",
+    "hoursDay": "12pm to 5pm",
+    "hoursNight": "8.30pm to 11pm",
+    "email": "Art@MrNickPearson.Com"
+  },
+
+  "quotes": [
+    { "text": "We don't make mistakes, just happy little accidents.", "by": "Bob Ross" },
+    { "text": "An artist is somebody who produces things that people don't need to have.", "by": "Andy Warhol" },
+    { "text": "Life is art. Art is life. I never separate it.", "by": "Ai Weiwei" },
+    { "text": "To be an artist is to believe in life.", "by": "Henry Moore" },
+    { "text": "The object of art is not to reproduce reality, but to create a reality of the same intensity.", "by": "Alberto Giacometti" },
+    { "text": "Art is not a mirror held up to reality, but a hammer with which to shape it.", "by": "Attributed to Bertolt Brecht" },
+    { "text": "Painting is a diary.", "by": "Pablo Picasso" },
+    { "text": "Life is 50:50. There is no wrong way, just learning.", "by": "Nicholas Pearson" }
+  ],
+
+  "openDays": [
+    { "date": "2027-05-08", "tag": "Open Studios" },
+    { "date": "2027-05-09", "tag": "Open Studios" },
+    { "date": "2027-05-12", "tag": "Open Studios" },
+    { "date": "2027-05-14", "tag": "Open Studios" },
+    { "date": "2027-05-15", "tag": "Open Studios" },
+    { "date": "2027-05-16", "tag": "Open Studios" }
+  ],
+
+  "materials": {
+    "surgical":   { "group": "MET", "name": "Surgical instruments (stainless)", "care": "Wipe with a damp cloth. Stainless steel copes with weather well but can pick up light surface marks outside.", "outdoor": "Stainless steel can pick up light surface marks outside over time." },
+    "stainless":  { "group": "MET", "name": "Stainless sheet or bar", "care": "Wipe with a damp cloth.", "outdoor": "Stainless steel can pick up light surface marks outside over time." },
+    "mildbox":    { "group": "MET", "name": "Mild steel box section", "care": "Raw mild steel rusts outside. Keep painted surfaces clean.", "outdoor": "Raw mild steel rusts outdoors, and that patina is part of the piece." },
+    "trampoline": { "group": "MET", "name": "Reclaimed trampoline tube", "care": "Keep painted surfaces clean.", "outdoor": "Bare reclaimed steel rusts outdoors, and that patina is part of the piece." },
+    "zincbolts":  { "group": "MET", "name": "Zinc-plated bolts", "care": "Wipe clean.", "outdoor": "Zinc plating dulls outside over time." },
+    "pylehill":   { "group": "WOO", "name": "Reclaimed building timber, Pyle Hill", "care": "Treated timber, but cut sides are not treated. Re-coat cut ends yearly if it lives outside.", "outdoor": "Wood moves, cracks and weathers outside." },
+    "osb3":       { "group": "WOO", "name": "OSB3 sheet", "care": "Keep sealed if outside.", "outdoor": "Wood moves, cracks and weathers outside." },
+    "plywood":    { "group": "WOO", "name": "Plywood sheet", "care": "Keep sealed if outside.", "outdoor": "Wood moves, cracks and weathers outside." },
+    "paracord":   { "group": "ROP", "name": "UV paracord", "care": "Brush off dirt. UV colours fade in strong sun.", "outdoor": "UV paracord fades in strong sun." }
+  },
+
+  "finishes": {
+    "raw":       { "name": "Raw", "care": "No coating on the metal." },
+    "hammerite": { "name": "Hammerite Direct to Rust", "care": "Touch up chips with the same paint." },
+    "uvstack":   { "name": "UV paint (primer, MTN 94 Fluor, acrylic varnish)", "care": "UV paint fades in sunlight and needs a yearly respray to keep its glow.", "outdoor": "UV paint fades in sunlight and needs a yearly respray. UV light not included." },
+    "extvarnish":{ "name": "Exterior varnish on bare wood", "care": "Re-varnish when the surface looks dry." }
+  },
+
+  "pieces": [
+    {
+      "code": "MET-SCORPION-A",
+      "name": "Scorpion",
+      "subtitle": "Forceps legs, steel",
+      "status": "available",
+      "edition": "One of one",
+      "materials": ["surgical"],
+      "finish": "",
+      "options": [ { "label": "As shown", "price": 125, "stripe": "" } ],
+      "lead": "",
+      "story": "A small scorpion with surgical forceps for legs.",
+      "size": { "h": "", "w": "", "d": "" },
+      "weightKg": "",
+      "delivery": false,
+      "outdoor": "",
+      "willRemake": false,
+      "copyFrom": "",
+      "photos": ["img/MET-SCORPION-A-1.webp"],
+      "video": ""
+    },
+    {
+      "code": "MET-GIRAFFE-A",
+      "name": "Giraffe",
+      "subtitle": "Steel, raw or UV",
+      "status": "made-to-order",
+      "edition": "Made to order",
+      "materials": [],
+      "finish": "",
+      "options": [
+        { "label": "Raw steel", "price": 110, "stripe": "" },
+        { "label": "UV colour (pick neon green, fuchsia pink, orange or red at checkout)", "price": 130, "stripe": "", "finish": "uvstack" }
+      ],
+      "lead": "Ready in 2 to 4 weeks",
+      "story": "A tall steel giraffe, made to order in raw steel or UV colour.",
+      "size": { "h": "", "w": "", "d": "" },
+      "weightKg": "",
+      "delivery": false,
+      "outdoor": "",
+      "willRemake": true,
+      "copyFrom": "",
+      "photos": ["img/MET-GIRAFFE-A-1.webp"],
+      "video": ""
+    },
+    {
+      "code": "MET-SAM-SPIDER-A",
+      "name": "Sam the Spider",
+      "subtitle": "Surgical instruments, welded",
+      "status": "sold",
+      "edition": "Original sold",
+      "materials": ["surgical"],
+      "finish": "raw",
+      "options": [],
+      "lead": "",
+      "story": "Welded from surgical instruments that can never go back into an operating theatre. The original has gone; copies are made to order, each one a little different.",
+      "size": { "h": "", "w": "", "d": "" },
+      "weightKg": "",
+      "delivery": false,
+      "outdoor": "Yes",
+      "willRemake": true,
+      "copyFrom": "£175",
+      "photos": ["img/MET-SAM-SPIDER-A-1.webp"],
+      "video": ""
+    }
+  ],
+
+  "gallery": [
+    { "img": "img/about-01-uv-scorpion-flower-dragonfly.webp", "caption": "UV Scorpion, Flower & Dragonfly. Steel, surgical instruments, UV paint" },
+    { "img": "img/about-02-grinding-metal.webp", "caption": "MrNickPearsonCom grinding metal" },
+    { "img": "img/about-03-uv-scorpion.webp", "caption": "UV Scorpion. Surgical steel, UV paint" },
+    { "img": "img/about-04-rope-jits-bakker.webp", "caption": "Rope intervention on Jits Bakker bronze" },
+    { "img": "img/about-05-rope-andre-wallace.webp", "caption": "Rope intervention on André Wallace bronze" },
+    { "img": "img/about-06-jigsaw.webp", "caption": "Getting jiggy with a saw" },
+    { "img": "img/about-07-uv-powershroom.webp", "caption": "Plywood UV PowerShroom, Burning Man UK" },
+    { "img": "img/about-08-uv-dragonfly-trolley.webp", "caption": "UV Neon Dragonfly, old supermarket trolley" },
+    { "img": "img/about-09-uv-scorpion-large.webp", "caption": "UV Scorpion (large, over 1m)" },
+    { "img": "img/about-10-cardboard-dragon.webp", "caption": "CAD (Cardboard Aided Design) woodcraft dragon in design" },
+    { "img": "img/about-11-surgical-collection.webp", "caption": "Surgical instruments, stainless steel, various collection" }
+  ]
+}
