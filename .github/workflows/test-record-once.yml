@@ -1,0 +1,15 @@
+# ONE-OFF TEST (7 Dec 2026): sends one TEST record to the master sheet's
+# web app to prove the Agreements tab and email copy work. Deleted after use.
+name: Test record once
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send one TEST record
+        run: |
+          URL=$(tr -d ' \r\n' < sculptures-test/data/sheet-source.txt)
+          curl -sSL -H 'Content-Type: text/plain' --data '{"kind":"TEST","ref":"TEST-STEP-A-20261207","code":"TEST","piece":"Step A test - not a real sale","option":"","price":"","name":"Step A test","email":"","ticks":["TEST tick one","TEST tick two"],"termsVersion":"T1-2026-12-06","note":"Sent by Claude to check the sheet link. Safe to leave or delete."}' "$URL"
+          echo
