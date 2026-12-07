@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /* =====================================================================
    MrNickPearsonCom Sculpture Master Sheet - WEBSITE LINK SCRIPT - v1
    ---------------------------------------------------------------------
@@ -11,6 +12,9 @@
    2. doPost - the website sends every purchase agreement, commission,
                private booking and contact message here. Each one becomes
                a new row on the Agreements tab and a copy is emailed.
+
+   The @OnlyCurrentDoc line at the very top limits the script to THIS
+   spreadsheet only. It cannot open any other file in your Google Drive.
 
    DEPLOY SETTINGS: Execute as = Me. Who has access = Anyone.
    If you edit this script, use Deploy > Manage deployments > Edit >
