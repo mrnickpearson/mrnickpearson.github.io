@@ -1,0 +1,25 @@
+name: One-off test of script v2 (Claude, 8 Dec 2026)
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check website data from script v2
+        run: |
+          URL=$(cat sculptures-test/data/sheet-source.txt)
+          curl -sL "$URL" -o out.json
+          python3 -c "import json;d=json.load(open('out.json'));print('keys',sorted(d));print('text rows',len(d.get('text',{})),'forms rows',len(d.get('forms',[])),'wishlist',len(d.get('wishlist',[])));print('top-04:',d.get('text',{}).get('top-04'));import re;print('plain emails left:',re.findall(r'[\w.]+@[\w-]+\.\w+',open('out.json').read()))"
+      - name: Send two TEST records
+        run: |
+          URL=$(cat sculptures-test/data/sheet-source.txt)
+          cat > p1.json <<'J'
+          {"kind":"order started - not paid yet","ref":"TEST-V2-BUY","code":"TEST","piece":"TEST - not a real sale","option":"As shown","price":125,"name":"TEST Claude check","email":"","collection":"Sunday 13 December, 3pm to 8pm","ticks":["✅ Handmade and reclaimed: TEST tick one\n\n✅ Safety and setting up: TEST tick two"],"termsVersion":"T2-2026-12-08","page":"GitHub test job"}
+          J
+          cat > p2.json <<'J'
+          {"kind":"gift materials","ref":"TEST-V2-GIFT","name":"TEST Claude check","email":"","answers":["Phone number: 00000 000000","Best days to call: Mon, Wed","Best time to call, from: 5pm","What are the materials? Rough sizes and amounts: TEST steel offcuts","How will they get here?: I'll deliver to Newbury"],"termsVersion":"T2-2026-12-08","page":"GitHub test job"}
+          J
+          cat > p3.json <<'J'
+          {"kind":"contact","ref":"TEST-V2-SPAM","name":"robot","company_website":"spam.example"}
+          J
+          for f in p1 p2 p3; do echo "$f:"; curl -sL -H 'Content-Type: text/plain' --data-binary @$f.json "$URL"; echo; done
