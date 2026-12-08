@@ -1,8 +1,8 @@
 {
   "_README": "Built automatically from the Google Sheet MrNickPearsonCom Sculpture Master Sheet. Edit the sheet, not this file.",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "settings": {
-    "termsVersion": "T1-2026-12-06",
+    "termsVersion": "T2-2026-12-08",
     "recordUrl": "https://script.google.com/macros/s/AKfycbxHys5flZAxKNm-Ml4MGT5dkcSHN_8eo0Ue3Qi8jJW1ju-or-11APEkr1VCHShptfHq5g/exec",
     "links": {
       "instagram": {
@@ -45,7 +45,13 @@
     "email": "Art@MrNickPearson.Com",
     "banner": "Open Studios 8 to 16 May 2027",
     "hoursDay": "12pm to 5pm",
-    "hoursNight": "8.30pm to 11pm"
+    "hoursNight": "8.30pm to 11pm",
+    "collectionTimes": "Wednesday 3pm to 8pm; Sunday 3pm to 8pm",
+    "seasonalTheme": "Off",
+    "giftMoneyOn": "No",
+    "kofiUrl": "",
+    "wishlistsOn": "No",
+    "groupNames": "MET Metal; WOO Wood; PLA Plastic; ROP Rope"
   },
   "quotes": [
     {
