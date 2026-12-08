@@ -1,26 +1,35 @@
 <!DOCTYPE html>
 <!-- =====================================================================
-     MrNickPearson.com - SCULPTURE TEST SITE (index.html)
+     MrNickPearson.com - SCULPTURE TEST SITE (index.html) - build 2
      ---------------------------------------------------------------------
-     Built 6 Dec 2026. Lives at https://mrnickpearson.com/sculptures-test/
+     Built 6 Dec 2026, rebuilt 8 Dec 2026. Lives at
+     https://mrnickpearson.com/sculptures-test/
      It is hidden: not linked from anywhere and search engines are told
      to skip it (see "noindex" below). The live sculpture page is
      sculptures.html and is NOT touched by anything in this folder.
 
      WHERE THINGS ARE
-       index.html            this file, the page layout (sections below)
-       css/site.css          all colours, fonts and layout
-       js/site.js            everything that moves: tiles, sheet, ticks,
-                             forms, quote, open days, links
-       data/site-data.json   every piece, price, quote, date and link.
-                             Rebuilt from the Google Sheet. Edit the sheet.
-       img/                  photos (metadata stripped, WebP)
+       index.html               this file, the page layout (sections below)
+       css/site.css             all colours, fonts and layout
+       js/site.js               everything that moves
+       data/site-data.json      pieces, prices, quotes, dates, links, and
+                                (from script v2) all wording and form
+                                questions. Rebuilt from the Google Sheet.
+       data/forms-default.json  back-up copy of the Forms tab
+       data/photos.json         written by the ADD SCULPTURE tool
+       img/                     photos (metadata stripped, WebP)
+
+     WORDING: every bit of text below with data-t="..." has a row with the
+     same Block ID on the Site text tab of the Master Sheet. The sheet wins.
+     The words written here are only the back-up if the sheet cannot load.
+     Email addresses are written as "name [at] site" on purpose: the page
+     turns them back into working email links as it loads, so robots that
+     read the raw file cannot harvest them.
 
      SECTIONS IN THIS FILE (search for "SECTION:")
        TOP BANNER, HEADER, SHOP, VISIT THE GARDEN, ABOUT, COMMISSIONS,
-       SMALL PRINT, CONTACT, FOOTER, DETAIL SHEET, POP-UP FORMS
-     Most text that changes often (pieces, quotes, dates, links) is NOT
-     in this file. It comes from data/site-data.json.
+       GIFT, SMALL PRINT, CONTACT, FOOTER, DETAIL SHEET, POP-UP FORMS,
+       BACK-UP WORDING
      ===================================================================== -->
 <html lang="en-GB" data-theme="dark">
 <head>
@@ -28,55 +37,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Hidden test page: remove the next line only when this replaces the live page -->
   <meta name="robots" content="noindex, nofollow">
+  <!-- Tells phone browsers this page has its own dark and light colours, so they do not force-darken it -->
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#141414" id="themeColor">
   <title>Sculpture - Nicholas Pearson</title>
-  <meta name="description" content="Handmade sculpture by Nicholas Pearson, Newbury. Creatures made from reclaimed steel, surgical instruments and timber.">
+  <meta name="description" content="Handmade sculpture by Nicholas Pearson, Newbury. Creatures made mostly from reclaimed steel, surgical instruments and timber.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script>
-    /* Theme: same browser key as the hub page, so dark/light carries across pages */
-    try { var t = localStorage.getItem('np-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    /* Colour set, chosen before the page draws so it never flashes.
+       Stored choice wins (same key as the hub page). First visit follows
+       the phone or computer: dark mode = Charcoal, light mode = White.
+       Values: dark = Charcoal, light = White, black = Black. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('np-theme'); } catch (e) {}
+      if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      if (t !== 'light' && t !== 'black') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
   </script>
 </head>
 <body>
 
 <!-- ===================== SECTION: TOP BANNER ===================== -->
 <div class="osbar">
-  <a href="#visit" id="bannerText">Open Studios 8 to 16 May 2027</a>
-  <a href="#visit-days">Garden open days</a>
-  <a href="#bookings">Private bookings</a>
+  <a href="#visit" id="bannerText" data-t="top-01">Open Studios 8 to 16 May 2027</a>
+  <a href="#visit-days" data-t="top-02">Garden open days</a>
+  <a href="#bookings" data-t="top-03">Private bookings</a>
 </div>
 
 <!-- ===================== SECTION: HEADER ===================== -->
 <header class="top">
-  <a class="brand" href="#shop"><b>Nick Pearson</b><span>Pearson Works &middot; Sculpture</span></a>
-  <nav class="menu" aria-label="Main">
-    <a href="#shop">Shop</a><a href="#about">About</a><a href="#visit">Visit</a>
-    <a href="#commissions">Commissions</a><a href="#smallprint">Small print</a><a href="#contact">Contact</a>
-  </nav>
+  <div class="topleft">
+    <a class="brand" href="#shop"><b data-t="top-04">MrNickPearson.Com</b><span data-t="top-05">Sculpture · Newbury</span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#shop" data-t="top-06">Shop</a><a href="#about" data-t="top-07">About</a><a href="#visit" data-t="top-08">Visit</a>
+      <a href="#commissions" data-t="top-09">Commissions</a><a href="#gift" data-t="top-14">GIFT 🎁</a>
+      <a href="#smallprint" data-t="top-10">Small print</a><a href="#contact" data-t="top-11">Contact</a>
+    </nav>
+  </div>
   <div class="hbtns">
-    <button class="iconbtn" id="themeBtn" aria-label="Switch dark or light mode">&#9790;</button>
+    <button class="iconbtn" id="themeBtn" aria-label="Change colours">&#9790;</button>
     <button class="iconbtn" id="menuBtn" aria-label="Open menu">&#9776;</button>
   </div>
 </header>
 <div class="mobilemenu hidden" id="mobileMenu">
   <button class="iconbtn" id="menuClose" aria-label="Close menu">&#10005;</button>
-  <a href="#shop">Shop</a><a href="#about">About</a><a href="#visit">Visit</a>
-  <a href="#commissions">Commissions</a><a href="#smallprint">Small print</a><a href="#contact">Contact</a>
-  <a href="/" style="font-size:20px;margin-top:20px;color:var(--muted)">Back to MrNickPearson.com</a>
+  <a href="#shop" data-t="top-06">Shop</a><a href="#about" data-t="top-07">About</a><a href="#visit" data-t="top-08">Visit</a>
+  <a href="#commissions" data-t="top-09">Commissions</a><a href="#gift" data-t="top-14">GIFT 🎁</a>
+  <a href="#smallprint" data-t="top-10">Small print</a><a href="#contact" data-t="top-11">Contact</a>
+  <a href="/" class="back" data-t="top-12">Back to MrNickPearson.com</a>
 </div>
 
 <main>
+<noscript><p class="lede" style="padding:18px">This page needs JavaScript switched on to show the sculptures and forms. You can still email art [at] mrnickpearson.com.</p></noscript>
+
 <!-- ===================== SECTION: SHOP =====================
      Tiles are drawn by js/site.js from data/site-data.json ("pieces").
      The quote is picked at random from "quotes" on every visit. -->
 <section id="shop">
-  <div class="intro">
-    <h1>Sculpture</h1>
-    <p class="lede">Handmade in Newbury from reclaimed steel, surgical instruments and timber. Tap any piece for the full story.</p>
+  <div class="shop-top">
+    <div class="intro">
+      <h1 data-t="shop-01">Sculpture</h1>
+      <p class="lede" id="shopLede" data-t="shop-02">Handmade in Newbury, mostly from reclaimed steel, surgical instruments and timber, with new material when a piece needs it. Tap any piece for the full story.</p>
+    </div>
+    <div class="quote" id="quoteBox"><q id="quoteText"></q><span id="quoteBy"></span></div>
   </div>
-  <div class="quote" id="quoteBox"><q id="quoteText"></q><span id="quoteBy"></span></div>
   <div class="pills" id="pills" role="toolbar" aria-label="Filter sculptures"></div>
   <div class="grid" id="grid"></div>
 </section>
@@ -86,38 +115,28 @@
 <section id="visit" class="visit">
   <div class="visit-in">
     <div>
-      <h2>Visit the garden</h2>
-      <p class="lede">Sculpture garden and outdoor studio on Greenham Road, Newbury. Watch work being made by day, see the UV pieces glow after dark.</p>
+      <h2 data-t="visit-01">Visit the garden</h2>
+      <p class="lede" data-t="visit-02">Sculpture garden and outdoor studio on Greenham Road, Newbury. Watch work being made by day, see the UV pieces glow after dark.</p>
       <div class="hours">
-        <div class="hrs"><small>Daytime</small><b id="hoursDay">12pm to 5pm</b></div>
-        <div class="hrs uv"><small>After dark (UV)</small><b id="hoursNight">8.30pm to 11pm</b></div>
+        <div class="hrs"><small data-t="visit-03">Daytime</small><b id="hoursDay" data-t="visit-04">12pm to 5pm</b></div>
+        <div class="hrs uv"><small data-t="visit-05">After dark (UV)</small><b id="hoursNight" data-t="visit-06">8.30pm to 11pm</b></div>
       </div>
-      <div class="days" id="visit-days"><div class="subhead">Open days</div><div id="dayList"></div></div>
+      <div class="days" id="visit-days"><div class="subhead" data-t="visit-07">Open days</div><div id="dayList"></div></div>
       <div class="btnrow">
-        <a class="btn" data-link="osPortfolio" target="_blank" rel="noopener">My Open Studios portfolio</a>
-        <a class="btn" data-link="osEntry" target="_blank" rel="noopener">Directions and visit details</a>
+        <a class="btn" data-link="osPortfolio" data-t="visit-08">My Open Studios portfolio</a>
+        <a class="btn" data-link="osEntry" data-t="visit-09">Directions and visit details</a>
       </div>
     </div>
-    <!-- Private bookings form: sends to the Google script (or Formspree until the script is switched on) -->
+    <!-- Private bookings: questions come from the Forms tab (Form = booking) -->
     <div class="pb" id="bookings">
-      <h3>Private bookings</h3>
-      <p>Out of hours, just you and your guests. Priced on request.</p>
-      <form id="bookingForm" novalidate>
-        <div class="chips" id="bookChips">
-          <button type="button" class="chip on" data-v="Private viewing">Private viewing</button>
-          <button type="button" class="chip" data-v="Private event">Private event</button>
-          <button type="button" class="chip" data-v="Demo">Demo</button>
-        </div>
-        <div class="fields">
-          <input class="field" name="date" placeholder="Preferred date" required>
-          <input class="field" name="group" placeholder="Group size" inputmode="numeric" required>
-          <input class="field" name="purpose" placeholder="What is it for?" required>
-          <input class="field" name="name" placeholder="Your name" autocomplete="name" required>
-          <input class="field" name="email" type="email" placeholder="Your email" autocomplete="email" required>
-        </div>
-        <button class="buy" type="submit">Send enquiry</button>
-        <p class="note">Goes straight to Nicholas. Reply by email.</p>
-        <div class="msg hidden" id="bookingMsg"></div>
+      <h3 data-t="visit-10">Private bookings</h3>
+      <p data-t="visit-11">Out of hours, just you and your guests. Priced on request.</p>
+      <form class="sf" data-form="booking" novalidate>
+        <div class="sf-types"></div>
+        <div class="sf-body"></div>
+        <button class="buy" type="submit" data-t="visit-15">Send enquiry</button>
+        <p class="note" data-t="visit-16">Goes straight to Nicholas. Reply by email.</p>
+        <div class="msg hidden" role="status"></div>
       </form>
     </div>
   </div>
@@ -130,40 +149,41 @@
   <div class="about-wrap">
     <div class="about-hero" style="background-image:url(img/about-hero.webp)" role="img" aria-label="UV spider and ant sculptures glowing at night"></div>
     <div class="about">
-      <h2>Nicholas Pearson</h2>
-      <div class="role">Self-taught sculptor &middot; Newbury</div>
-      <div class="disciplines">Art interventions &middot; Installation art &middot; Metalwork &middot; Mixed media &middot; Sculpture &middot; Woodworking</div>
+      <h2 data-t="about-01">Nicholas Pearson</h2>
+      <div class="role" data-t="about-02">Self-taught sculptor · Newbury</div>
+      <div class="disciplines" data-t="about-03">Art interventions · Installation art · Metalwork · Mixed media · Sculpture · Woodworking</div>
       <div class="stmt">
-        <p>Welcome to my wonderful world.</p>
-        <p>Nice to meet you; my name is Nicholas Pearson, a self-taught sculptor based in Newbury.</p>
-        <p>Untold imagination lets me dream up &amp; design creatures. Spiders, ants, dragonflies, butterflies, scorpions, hedgehogs, turtles, fish, whatever crawls, flutters or swims into my noggin and makes itself at home. Most of what I create starts life as something somebody else gave up on. Steel box sections from old shipping crates, unused trampoline frames, stainless-steel surgical instruments, and odd-shaped offcuts from building sites. I love reviving materials people discard and giving them new life and purpose.</p>
-        <p>I use a wide range of tools, with everything from plasma cutters, welders, nail guns, saws, glue, ropes and every manual or powered tool I have crammed into my workshop. I weave rope into a lot of the pieces, and make giant UV rope spider webs. Many pieces are finished in UV neon paints, bold and bright in daylight, transforming into colourful glowing neon at night under the ultraviolet blacklights. Others are left rusting into a rich weathered finish, or polished &rsquo;til the metal shines.</p>
-        <p>Along the way I&rsquo;ve worked with Alexander McQueen in London &amp; Paris, and made a Freestyle Rope Art dress for Kanye West&rsquo;s fashion line. I&rsquo;ve also tied rope art interventions onto hundreds of famous sculptures in many countries, including the Trafalgar Square lions, Andr&eacute; Wallace&rsquo;s Girl on Roller Skates on Moreton Street in London, and works by Joop Hekman and Jits Bakker in the Netherlands.</p>
-        <p>My brain is continuously firing thought after thought, and creating artwork has helped me hone that endless energy into something for others to celebrate. Aided and abetted by ADHD and driven by boundless creativity, I find comfort in curiosity and chaos. I don&rsquo;t work from sketchbooks. I draw on wood, tables and walls, or see the finished piece in my mind, often using CAD (Cardboard Aided Design) to mock up scaled models. Then, with material and tools in hand and the plan in my head, I let the creation flow. Some art happens in mere minutes or hours of dedicated hyperfocus, while bigger commissions and dream pieces can take several weeks or months. Creativity gives me solace and an escape when life gets overwhelming.</p>
-        <p>If my artwork stops you in your tracks and makes you look a little longer, I&rsquo;m halfway there. Get in touch, whether you&rsquo;re deciding where in your garden a piece belongs or want to dream up a commission together.</p>
+        <p data-t="about-04">Welcome to my wonderful world.</p>
+        <p data-t="about-05">Nice to meet you; my name is Nicholas Pearson, a self-taught sculptor based in Newbury.</p>
+        <p data-t="about-06">Untold imagination lets me dream up &amp; design creatures. Spiders, ants, dragonflies, butterflies, scorpions, hedgehogs, turtles, fish, whatever crawls, flutters or swims into my noggin and makes itself at home. Most of what I create starts life as something somebody else gave up on. Steel box sections from old shipping crates, unused trampoline frames, stainless-steel surgical instruments, and odd-shaped offcuts from building sites. I love reviving materials people discard and giving them new life and purpose.</p>
+        <p data-t="about-07">I use a wide range of tools, with everything from plasma cutters, welders, nail guns, saws, glue, ropes and every manual or powered tool I have crammed into my workshop. I weave rope into a lot of the pieces, and make giant UV rope spider webs. Many pieces are finished in UV neon paints, bold and bright in daylight, transforming into colourful glowing neon at night under the ultraviolet blacklights. Others are left rusting into a rich weathered finish, or polished ’til the metal shines.</p>
+        <p data-t="about-08">Along the way I’ve worked with Alexander McQueen in London &amp; Paris, and made a Freestyle Rope Art dress for Kanye West’s fashion line. I’ve also tied rope art interventions onto hundreds of famous sculptures in many countries, including the Trafalgar Square lions, André Wallace’s Girl on Roller Skates on Moreton Street in London, and works by Joop Hekman and Jits Bakker in the Netherlands.</p>
+        <p data-t="about-09">My brain is continuously firing thought after thought, and creating artwork has helped me hone that endless energy into something for others to celebrate. Aided and abetted by ADHD and driven by boundless creativity, I find comfort in curiosity and chaos. I don’t work from sketchbooks. I draw on wood, tables and walls, or see the finished piece in my mind, often using CAD (Cardboard Aided Design) to mock up scaled models. Then, with material and tools in hand and the plan in my head, I let the creation flow. Some art happens in mere minutes or hours of dedicated hyperfocus, while bigger commissions and dream pieces can take several weeks or months. Creativity gives me solace and an escape when life gets overwhelming.</p>
+        <p data-t="about-10">If my artwork stops you in your tracks and makes you look a little longer, I’m halfway there. Get in touch, whether you’re deciding where in your garden a piece belongs or want to dream up a commission together.</p>
       </div>
+      <!-- Quick facts. The Open Studios box works its dates out from the Open days tab. -->
       <div class="facts">
-        <div class="spec"><small>Works in</small><span>Steel, surgical instruments, timber, rope</span></div>
-        <div class="spec"><small>Known for</small><span>UV pieces that glow after dark</span></div>
-        <div class="spec"><small>Commissions</small><span>Open, creatures to order</span></div>
-        <div class="spec"><small>Open Studios</small><span>8 to 16 May 2027</span></div>
+        <div class="spec"><small data-t="about-11">Works in</small><span data-t="about-12">Steel, surgical instruments, timber, rope</span></div>
+        <div class="spec"><small data-t="about-13">Known for</small><span data-t="about-14">UV pieces that glow after dark</span></div>
+        <div class="spec"><small data-t="about-15">Commissions</small><span data-t="about-16">Open, creatures to order</span></div>
+        <div class="spec"><small data-t="about-17">Open Studios</small><span id="factOS" data-t="about-18">8 to 16 May 2027</span></div>
       </div>
       <!-- Swipe gallery: drawn from "gallery" in the data file -->
       <div class="strip">
-        <div class="subhead">From my Open Studios portfolio <span>Swipe &rarr;</span></div>
+        <div class="subhead"><span data-t="about-19" data-part="0">From my Open Studios portfolio</span><span class="swipe" data-t="about-19" data-part="1">Swipe →</span></div>
         <div class="rail" id="aboutRail"></div>
       </div>
       <div class="find">
-        <h3>Find the garden</h3>
-        <div class="addr">MrNickPearson.Com<br>The Home of Mr Awesome<br>Greenham Road<br>Newbury<br>RG14 7HY</div>
-        <a class="w3w" data-link="what3words" target="_blank" rel="noopener">///wonderfully.solid.asking</a>
+        <h3 data-t="about-20">Find the garden</h3>
+        <div class="addr" data-t="about-21" data-lines="1">MrNickPearson.Com<br>The Home of Mr Awesome<br>Greenham Road<br>Newbury<br>RG14 7HY</div>
+        <a class="w3w" data-link="what3words" data-t="about-22">///wonderfully.solid.asking</a>
         <div class="btnrow">
-          <a class="btn" data-link="googlemaps" target="_blank" rel="noopener">Open in Google Maps</a>
-          <a class="btn" data-link="osPortfolio" target="_blank" rel="noopener">Open Studios portfolio</a>
+          <a class="btn" data-link="googlemaps" data-t="about-23">Open in Google Maps</a>
+          <a class="btn" data-link="osPortfolio" data-t="about-24">Open Studios portfolio</a>
         </div>
       </div>
       <div class="find" id="followBox">
-        <h3>Follow the work</h3>
+        <h3 data-t="about-25">Follow the work</h3>
         <div class="btnrow" id="followBtns"></div>
       </div>
     </div>
@@ -174,126 +194,158 @@
 <section id="commissions" class="block">
   <div class="comm-wrap">
     <div>
-      <span class="label">Commissions</span>
-      <h2>Your space. My structure.</h2>
-      <p class="lede">Site-specific work for homes, gardens, offices and public spaces. Every commission starts with a conversation, and the same person who has that conversation sketches it, welds it, finishes it and hands it over.</p>
+      <span class="label" data-t="comm-01">Commissions</span>
+      <h2 data-t="comm-02">Your space. My structure.</h2>
+      <p class="lede" data-t="comm-03">Site-specific work for homes, gardens, offices and public spaces. Reclaimed or new material, whichever suits the piece. Every commission starts with a conversation, and the same person who has that conversation sketches it, welds it, finishes it and hands it over.</p>
       <div class="steps">
-        <div class="step"><div class="step-n">01</div><div><h4>Talk</h4><p>The space, the idea, the budget. By message or in person at the garden.</p></div></div>
-        <div class="step"><div class="step-n">02</div><div><h4>Sketch and quote</h4><p>Materials, a fixed price, a lead time and deposit terms, all in writing.</p></div></div>
-        <div class="step"><div class="step-n">03</div><div><h4>Build</h4><p>Made by hand in Newbury. Progress photos sent as it comes together.</p></div></div>
-        <div class="step"><div class="step-n">04</div><div><h4>Hand over</h4><p>Collected from Newbury, or delivered by arrangement.</p></div></div>
+        <div class="step"><div class="step-n">01</div><div><h4 data-t="comm-04">Talk</h4><p data-t="comm-05">The space, the idea, the budget. By message or in person at the location.</p></div></div>
+        <div class="step"><div class="step-n">02</div><div><h4 data-t="comm-06">Sketch and quote</h4><p data-t="comm-07">Materials, a fixed price, a lead time and deposit terms, all in writing.</p></div></div>
+        <div class="step"><div class="step-n">03</div><div><h4 data-t="comm-08">Build</h4><p data-t="comm-09">Made by hand in Newbury. Progress photos sent as it comes together.</p></div></div>
+        <div class="step"><div class="step-n">04</div><div><h4 data-t="comm-10">Hand over</h4><p data-t="comm-11">Collected from Newbury, or delivered by arrangement.</p></div></div>
       </div>
-      <button class="btn solid" style="margin-top:20px;width:100%" data-commission="">Start a commission</button>
+      <button class="btn solid wide" data-commission="" data-t="comm-12">Start a commission</button>
     </div>
     <div>
-      <span class="label">Where prices start</span>
+      <span class="label" data-t="comm-13">Where prices start</span>
       <div class="ptable">
-        <div class="prow"><div>Desktop and interior pieces<small>Up to 60cm &middot; 4 to 8 weeks</small></div><b>From &pound;850</b></div>
-        <div class="prow"><div>Room-scale sculpture<small>60cm to 2m &middot; 8 to 16 weeks</small></div><b>From &pound;2,400</b></div>
-        <div class="prow"><div>Bespoke commission<small>Any specification &middot; timeline agreed</small></div><b>From &pound;8,000</b></div>
-        <div class="prow"><div>Corporate and public art<small>Large scale &middot; on-site installation</small></div><b>&pound;30k to &pound;120k+</b></div>
+        <div class="prow"><div><span data-t="comm-14" data-part="0">Desktop and interior pieces</span><small data-t="comm-14" data-part="1">Up to 60cm · 4 to 8 weeks</small></div><b data-t="comm-15">From £850</b></div>
+        <div class="prow"><div><span data-t="comm-16" data-part="0">Room-scale sculpture</span><small data-t="comm-16" data-part="1">60cm to 2m · 8 to 16 weeks</small></div><b data-t="comm-17">From £2,400</b></div>
+        <div class="prow"><div><span data-t="comm-18" data-part="0">Bespoke commission</span><small data-t="comm-18" data-part="1">Any specification · timeline agreed</small></div><b data-t="comm-19">From £8,000</b></div>
+        <div class="prow"><div><span data-t="comm-20" data-part="0">Corporate and public art</span><small data-t="comm-20" data-part="1">Large scale · on-site installation</small></div><b data-t="comm-21">Quoted per project</b></div>
       </div>
-      <p class="lede" style="font-size:14px">Every commission is quoted individually. 50% deposit on approval, non-refundable once cutting starts. Balance on completion.</p>
+      <p class="lede small" data-t="comm-22">Every commission is quoted individually. 50% deposit on approval, non-refundable once cutting starts. Balance on completion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION: GIFT =====================
+     GIFT money (Ko-fi) and Wish lists each have a Yes/No switch on the
+     Settings tab (giftMoneyOn, wishlistsOn). While switched off, visitors
+     see nothing of them. GIFT materials questions come from the Forms tab. -->
+<section id="gift" class="block">
+  <div class="gift-wrap">
+    <div>
+      <h2 data-t="gift-01">GIFT 🎁</h2>
+      <p class="lede" id="giftIntroOn" data-t="gift-02">Like the work and want to help it along without buying a piece? You can GIFT money towards materials and tools, or GIFT materials you no longer need. Every GIFT I accept goes into my work.</p>
+      <p class="lede" id="giftIntroOff" data-t="gift-03">Like the work and want to help it along without buying a piece? You can GIFT materials you no longer need. Every GIFT I accept goes into my work.</p>
+      <div id="giftMoney" class="hidden">
+        <h3 data-t="gift-04">GIFT money</h3>
+        <p class="lede" data-t="gift-05">Any amount. It goes on steel, rope, paint and tools.</p>
+        <a class="btn solid" id="kofiBtn" data-t="gift-06">GIFT money on Ko-fi ↗</a>
+        <p class="note" data-t="gift-07">A GIFT is given freely. Nothing is bought, nothing is owed in return, and a GIFT can't be refunded.</p>
+      </div>
+      <div id="giftWish" class="hidden">
+        <h3 data-t="gift-08">Wish lists</h3>
+        <p class="lede" data-t="gift-09">Prefer to GIFT a tool or some material? These are on my list.</p>
+        <div id="wishList"></div>
+      </div>
+    </div>
+    <div class="pb" id="gift-materials">
+      <h3 data-t="gift-10">GIFT materials</h3>
+      <p data-t="gift-11">Offcuts of steel, timber or rope, or tools heading for the skip? Send the details first and I'll let you know if I can use them. Please don't drop anything off until I've said yes.</p>
+      <form class="sf" data-form="gift" novalidate>
+        <div class="sf-body"></div>
+        <button class="buy" type="submit" data-t="gift-12">Send GIFT details</button>
+        <p class="note" data-t="gift-13">Your phone number is only used to arrange the GIFT.</p>
+        <div class="msg hidden" role="status"></div>
+      </form>
     </div>
   </div>
 </section>
 
 <!-- ===================== SECTION: SMALL PRINT =====================
-     Legal text. If the tick wording in js/site.js changes, change it here
-     too and raise termsVersion in the data file. -->
+     Legal text. When tick wording or this text changes, raise termsVersion
+     on the Settings tab so old and new agreements can be told apart. -->
 <section id="smallprint" class="block">
-  <span class="label">The small print</span>
-  <h2>Straight answers</h2>
+  <span class="label" data-t="print-01">The small print</span>
+  <h2 data-t="print-02">Straight answers</h2>
 
-  <details class="pol"><summary>Buying a piece, returns and your rights</summary><div class="in">
-    <h5>Paying</h5>
-    <p>Buy Now takes you to a secure Stripe checkout (card, Google Pay or Pay by Bank). Before the button unlocks you tick the points that apply to that piece. Those ticks, your name, email, the piece and the time are saved as a record of the sale.</p>
-    <h5>Cancelling an online order</h5>
-    <p>If you buy a ready-made piece online without being at the garden, you can cancel within 14 days of receiving it, no reason needed. Email art@mrnickpearson.com within that window. The piece must come back in the condition it left, packed properly, at your cost unless it arrived damaged or not as described. The refund can be reduced for damage caused by handling it more than needed to inspect it. Refunds go back to the original payment method within 14 days of the piece arriving back.</p>
-    <h5>Commissioned and made-to-your-choice work</h5>
-    <p>The 14-day cancellation right does not apply to goods made to your specification or clearly personalised, including a copy of a sold piece in the colour you choose. A 50% deposit is taken and is non-refundable once cutting starts.</p>
-    <h5>Handover and damage</h5>
-    <p>A condition video of every piece is filmed at collection or before dispatch. Once a piece is in your hands, chips, scratches or paint damage are your responsibility. Repair or a respray is available at cost. If a delivered piece arrives damaged, photograph it and report it within 48 hours, and please film the unboxing.</p>
-    <h5>Your statutory rights</h5>
-    <p>Nothing here affects your rights under the Consumer Rights Act 2015. Everything sold must be of satisfactory quality, fit for purpose and as described. Points you tick before buying (such as UV paint fading in sunlight) are part of how the piece is described.</p>
+  <details class="pol"><summary data-t="print-03">Buying a piece, returns and your rights</summary><div class="in">
+    <h5 data-t="print-04">Paying</h5>
+    <p data-t="print-05">Buy Now takes you to a secure Stripe checkout (card, Google Pay or Pay by Bank). Before the button unlocks you tick the points that apply to that piece and, for pieces ready now, pick a collection time. Those ticks, your name, email, the piece, the collection time and the date and time are saved as a record of the sale.</p>
+    <h5 data-t="print-06">Cancelling an online order</h5>
+    <p data-t="print-07">If you buy a ready-made piece online without being at the garden, you can cancel within 14 days of receiving it, no reason needed. Email art [at] mrnickpearson.com within that window. The piece must come back in the condition it left, packed properly, at your cost unless it arrived damaged or not as described. The refund can be reduced for damage caused by handling it more than needed to inspect it. Refunds go back to the original payment method within 14 days of the piece arriving back.</p>
+    <h5 data-t="print-08">Commissioned and made-to-your-choice work</h5>
+    <p data-t="print-09">The 14-day cancellation right does not apply to goods made to your specification or clearly personalised, including a copy of a sold piece in the colour you choose. A 50% deposit is taken and is non-refundable once cutting starts.</p>
+    <h5 data-t="print-10">Handover and damage</h5>
+    <p data-t="print-11">A condition video of every piece is filmed at collection or before dispatch. Once a piece is in your hands, chips, scratches or paint damage are your responsibility. Repair or a respray is available at cost. If a delivered piece arrives damaged, photograph it and report it within 48 hours, and please film the unboxing.</p>
+    <h5 data-t="print-12">Your statutory rights</h5>
+    <p data-t="print-13">Nothing here affects your rights under the Consumer Rights Act 2015. Everything sold must be of satisfactory quality, fit for purpose and as described. Points you tick before buying (such as UV paint fading in sunlight) are part of how the piece is described.</p>
   </div></details>
 
-  <details class="pol"><summary>Respray and check-up</summary><div class="in">
-    <p>A piece can come back for a check of the welds, a clean and a respray in the same colour. A different colour costs a little more. You bring it and collect it, or post small pieces at your own cost, packed properly with an all-round video filmed before sending. Price depends on size and how detailed the piece is.</p>
+  <details class="pol"><summary data-t="print-14">Respray and check-up</summary><div class="in">
+    <p data-t="print-15">A piece can come back for a check of the welds, a clean and a respray in the same colour. A different colour costs a little more. You bring it and collect it, or post small pieces at your own cost, packed properly with an all-round video filmed before sending. Price depends on size and how detailed the piece is.</p>
   </div></details>
 
-  <details class="pol"><summary>Collection and delivery</summary><div class="in">
-    <h5>Collection</h5>
-    <p>Collection from Newbury is the default. Payment must clear first. Please collect within 14 days of payment, and bring a suitable vehicle and help for heavy pieces.</p>
-    <h5>Delivery</h5>
-    <p>Available on some pieces, quoted per piece before you buy. International delivery by quote, with customs and duties paid by the buyer.</p>
+  <details class="pol"><summary data-t="print-16">Collection and delivery</summary><div class="in">
+    <h5 data-t="print-17">Collection</h5>
+    <p data-t="print-18">Collection from Newbury is the default. Payment must clear first. Please collect within 14 days of payment, and bring a suitable vehicle and help for heavy pieces.</p>
+    <h5 data-t="print-19">Delivery</h5>
+    <p data-t="print-20">Available on some pieces, quoted per piece before you buy. International delivery by quote, with customs and duties paid by the buyer.</p>
   </div></details>
 
-  <details class="pol"><summary>Privacy</summary><div class="in">
-    <h5>Who runs this site</h5>
-    <p>Nicholas Pearson, sole trader, trading as MrNickPearson.Com, Newbury, Berkshire. Contact: art@mrnickpearson.com</p>
-    <h5>What is collected and why</h5>
+  <details class="pol"><summary data-t="print-21">Privacy</summary><div class="in">
+    <h5 data-t="print-22">Who runs this site</h5>
+    <p data-t="print-23">Nicholas Pearson, sole trader, trading as MrNickPearson.Com, Newbury, Berkshire. Contact: art [at] mrnickpearson.com</p>
+    <h5 data-t="print-24">What is collected and why</h5>
     <ul>
-      <li>Name and email when you use a form, so a reply can be sent.</li>
-      <li>When you buy: your name, email, the piece, the points you ticked and the time, kept as the record of the sale. Card details are handled by Stripe and never seen or stored here.</li>
-      <li>Nothing else. No tracking, no advertising cookies, no analytics.</li>
+      <li data-t="print-25">Name, email and the answers you give when you use a form, so a reply can be sent.</li>
+      <li data-t="print-26">When you buy: your name, email, the piece, the points you ticked, the collection time you picked and the date and time, kept as the record of the sale. Card details are handled by Stripe and never seen or stored here.</li>
+      <li data-t="print-45">Phone number, only when you offer GIFT materials, so a call can be arranged. It is deleted once the GIFT is sorted, and kept no longer than 12 months.</li>
+      <li data-t="print-27">Nothing else. No tracking, no advertising cookies, no analytics.</li>
     </ul>
-    <h5>Legal basis (UK GDPR)</h5>
-    <p>Contract, for sales. Legitimate interest, for answering enquiries.</p>
-    <h5>How long it is kept</h5>
-    <p>Sale records for 7 years (HMRC). Enquiries for 12 months.</p>
-    <h5>Your rights</h5>
-    <p>You can ask to see, correct or delete anything held about you at any time. Email art@mrnickpearson.com.</p>
-    <h5>ICO registration</h5>
-    <p>Registered with the Information Commissioner's Office, reference ZC095232.</p>
+    <h5 data-t="print-28">Legal basis (UK GDPR)</h5>
+    <p data-t="print-29">Contract, for sales. Legitimate interest, for answering enquiries.</p>
+    <h5 data-t="print-30">How long it is kept</h5>
+    <p data-t="print-31">Sale records for 7 years (HMRC). Enquiries for 12 months.</p>
+    <h5 data-t="print-32">Your rights</h5>
+    <p data-t="print-33">You can ask to see, correct or delete anything held about you at any time. Email art [at] mrnickpearson.com.</p>
+    <h5 data-t="print-34">ICO registration</h5>
+    <p data-t="print-35">Registered with the Information Commissioner's Office, reference ZC095232.</p>
   </div></details>
 
-  <details class="pol"><summary>Cookies</summary><div class="in">
-    <p>This site stores one thing in your browser: whether you prefer dark or light mode. It stays on your device. Stripe sets its own cookies on its checkout page under its own privacy policy.</p>
+  <details class="pol"><summary data-t="print-36">Cookies</summary><div class="in">
+    <p data-t="print-37">This site stores one thing in your browser: the colour set you picked (charcoal, white or black). It stays on your device. Stripe sets its own cookies on its checkout page, and Ko-fi on its GIFT page, under their own privacy policies.</p>
   </div></details>
 
-  <details class="pol"><summary>Terms</summary><div class="in">
+  <details class="pol"><summary data-t="print-38">Terms</summary><div class="in">
     <ul>
-      <li>All prices in pounds sterling. Not VAT registered, so the price shown is the price paid.</li>
-      <li>Every piece is handmade from reclaimed materials. Marks from those materials are part of the work, sizes are give or take 2cm, and colours on screen can differ from the real thing.</li>
-      <li>Sharp points: sculptures are not toys. Keep away from children and pets. Fixing a piece down is the buyer's job.</li>
-      <li>Buying a piece does not include the right to copy it or to sell images of it. Designs, images and writing on this site belong to Nicholas Pearson.</li>
-      <li>Commissions can be declined at the maker's discretion.</li>
-      <li>These terms are governed by the laws of England and Wales.</li>
+      <li data-t="print-39">All prices in pounds sterling. Not VAT registered, so the price shown is the price paid.</li>
+      <li data-t="print-40">Every piece is handmade, mostly from reclaimed materials. Where reclaimed materials are used, their marks are part of the work. Sizes are give or take 2cm, and colours on screen can differ from the real thing.</li>
+      <li data-t="print-41">Sharp points: sculptures are not toys. Keep away from children and pets. Fixing a piece down is the buyer's job.</li>
+      <li data-t="print-42">Buying a piece does not include the right to copy it or to sell images of it. Designs, images and writing on this site belong to Nicholas Pearson.</li>
+      <li data-t="print-43">Commissions can be declined at the maker's discretion.</li>
+      <li data-t="print-44">These terms are governed by the laws of England and Wales.</li>
     </ul>
   </div></details>
 </section>
 
-<!-- ===================== SECTION: CONTACT ===================== -->
+<!-- ===================== SECTION: CONTACT =====================
+     Subjects and their questions come from the Forms tab (Form = contact). -->
 <section id="contact" class="block">
   <div class="comm-wrap">
     <div>
-      <span class="label">Contact</span>
-      <h2>Say hello</h2>
-      <p class="lede">Buying, commissioning, or just curious. Every message gets a personal reply, usually within 24 hours.</p>
-      <div class="callout"><b>Message, don't call.</b> Calls from unknown numbers are not answered or returned. A message waits until the grinder is down, and every message gets a reply.</div>
+      <span class="label" data-t="contact-01">Contact</span>
+      <h2 data-t="contact-02">Say hello</h2>
+      <p class="lede" data-t="contact-03">Buying, commissioning, or just curious. Every message gets a personal reply, usually within 24 hours.</p>
+      <div class="callout" data-t="contact-04" data-bold1="1">Message, don't call. Calls from unknown numbers are not answered or returned. A message waits until the grinder is down, and every message gets a reply.</div>
     </div>
-    <form id="contactForm" novalidate>
-      <div class="fields">
-        <input class="field" name="name" placeholder="Your name" autocomplete="name" required>
-        <input class="field" name="email" type="email" placeholder="Your email" autocomplete="email" required>
-        <select class="field" name="about">
-          <option>Buying a piece</option><option>A commission</option><option>Visiting the garden</option><option>Press or exhibition</option><option>Something else</option>
-        </select>
-        <textarea class="field" name="message" placeholder="Message" required></textarea>
-      </div>
-      <button class="buy" type="submit">Send</button>
-      <div class="msg hidden" id="contactMsg"></div>
+    <form class="sf" data-form="contact" novalidate>
+      <div class="sf-types"></div>
+      <p class="note left" data-t="contact-17">Message ✅ | Please do not call 📵</p>
+      <div class="sf-body"></div>
+      <button class="buy" type="submit" data-t="contact-10">Send</button>
+      <div class="msg hidden" role="status"></div>
     </form>
   </div>
 </section>
 </main>
 
 <!-- ===================== SECTION: FOOTER =====================
-     Social links appear only if switched on in the data file ("links"). -->
+     Social links appear only if switched on in the Settings tab. -->
 <footer class="foot">
   <div class="socials" id="footSocials"></div>
-  <div class="fine">Art@MrNickPearson.Com &middot; Message, don't call<br>&copy; 2026 Nicholas Pearson &middot; ICO ZC095232 &middot; <a href="/">MrNickPearson.com</a></div>
+  <div class="fine" id="footFine" data-t="top-13">Art [at] MrNickPearson.Com · Message ✅ | Please do not call 📵 © 2026 Nicholas Pearson · ICO ZC095232 · MrNickPearson.com</div>
 </footer>
 
 <!-- ===================== SECTION: DETAIL SHEET =====================
@@ -304,28 +356,87 @@
 </div>
 
 <!-- ===================== SECTION: POP-UP FORMS =====================
-     Commission form. Opened by "Start a commission", the explainer tile,
-     or "Ask for one like this" on a sold piece (prefilled with its name). -->
+     Commission form. Opened by "Start a commission", the copy tile, the
+     Commissions subject on the Contact form, or "Ask for one like this"
+     on a sold piece (filled in with its name). -->
 <div class="modal-bg hidden" id="commBg">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="commTitle">
     <button class="x" id="commClose" aria-label="Close">&#10005;</button>
     <h3 id="commTitle">Start a commission</h3>
     <p class="lede" id="commIntro">Tell me the idea. A reply comes by email, usually within 24 hours.</p>
-    <form id="commForm" novalidate>
-      <input type="hidden" name="copyOf" id="commCopyOf">
-      <div class="fields">
-        <input class="field" name="name" placeholder="Your name" autocomplete="name" required>
-        <input class="field" name="email" type="email" placeholder="Your email" autocomplete="email" required>
-        <select class="field" name="where"><option>Garden or outdoors</option><option>Indoors</option><option>Business or public space</option></select>
-        <select class="field" name="budget"><option>Under £500</option><option>£500 to £1,500</option><option>£1,500 to £5,000</option><option>£5,000+</option></select>
-        <textarea class="field" name="message" id="commMsg" placeholder="The idea: the space, size, colours" required></textarea>
-      </div>
+    <form class="sf" data-form="commission" id="commForm" novalidate>
+      <div class="sf-body"></div>
       <div class="ticks" id="commTicks"></div>
-      <button class="buy" type="submit" id="commSend" disabled>Send commission enquiry</button>
-      <p class="note">Unlocks when all three are ticked.</p>
-      <div class="msg hidden" id="commMsgBox"></div>
+      <button class="buy" type="submit" id="commSend" disabled data-t="pop-10">Send commission enquiry</button>
+      <p class="note" data-t="pop-11">Unlocks when all three are ticked.</p>
+      <div class="msg hidden" role="status"></div>
     </form>
   </div>
+</div>
+
+<!-- ===================== SECTION: BACK-UP WORDING =====================
+     Never shown. Wording used by js/site.js for parts drawn on the fly
+     (buying, ticks, messages). Each one matches a Site text row; the sheet
+     wins. Rows with " / " hold several pieces of wording in one cell. -->
+<div hidden id="strings">
+  <span data-t="shop-03">All · Available · Sold · Metal · Wood · Rope · UV</span>
+  <span data-t="shop-04">From £X  /  Price on request  /  Copies from £X  /  Sold</span>
+  <span data-t="shop-05">Available · Made to order · Pre-order · Sold</span>
+  <span data-t="shop-06">Want one like a sold piece?</span>
+  <span data-t="shop-07">Every piece is handmade, so a copy is never identical. Pick your colour, see the price and lead time, and ask.</span>
+  <span data-t="shop-08">Commission a copy →</span>
+  <span data-t="shop-09">Nothing here right now.</span>
+  <span data-t="shop-10">Photo coming soon</span>
+  <span data-t="shop-11">The sculptures could not load. Please refresh the page.</span>
+  <span data-t="sheet-01">Swipe down to close</span>
+  <span data-t="sheet-02">Size · Weight · Material · Finish · Handover · Outdoors</span>
+  <span data-t="sheet-03">Collection, Newbury  /  Collection, or delivery quoted</span>
+  <span data-t="sheet-04">Care: (then the care lines from the Materials and Finishes tabs)</span>
+  <span data-t="sheet-05">This one has gone. A copy can be made to order, from £X. Each one is a little different.</span>
+  <span data-t="sheet-06">Ask for one like this</span>
+  <span data-t="sheet-07">Tick all four to buy  /  Tick all three to buy</span>
+  <span data-t="sheet-08">Buy now · £X</span>
+  <span data-t="sheet-09">Unlocks when every box is ticked. Card, Google Pay or Pay by Bank through Stripe.</span>
+  <span data-t="sheet-10">Saving your agreement...</span>
+  <span data-t="sheet-11">Thank you. Online payment for this piece is being switched on. Your details and agreement have been sent, and Nicholas will email you a payment link. Your reference: (reference)</span>
+  <span data-t="sheet-12">Something went wrong sending that. Please email art [at] mrnickpearson.com with the piece name.</span>
+  <span data-t="sheet-13">View all sculptures</span>
+  <span data-t="sheet-14">When will you collect?</span>
+  <span data-t="sheet-15">None of these work, I'll email to arrange</span>
+  <span data-t="sheet-16">Collection is arranged by email once it is ready.</span>
+  <span data-t="ticks-01">Handmade and reclaimed</span>
+  <span data-t="ticks-02">One-off and handmade. Where reclaimed materials are used, their marks are part of it. Sizes give or take 2cm. Colours on screen can differ.</span>
+  <span data-t="ticks-03">Outdoor life</span>
+  <span data-t="ticks-05">Safety and setting up</span>
+  <span data-t="ticks-06">Sharp points, not a toy. Keep away from children and pets. Fixing it down is my job as the buyer.</span>
+  <span data-t="ticks-07">Payment, collection and handover</span>
+  <span data-t="ticks-08">Payment clears first. Collect within 14 days. Bring a vehicle and help for heavy pieces. A condition video is filmed at handover. Chips, scratches or paint damage after that are mine, with repair or respray available at cost.</span>
+  <span data-t="ticks-09">Delivery</span>
+  <span data-t="ticks-10">If delivered: photograph any transit damage and report it within 48 hours, and film the unboxing.</span>
+  <span data-t="ticks-11">Not identical: Every piece is handmade, so a commission or copy will not be identical to any piece shown.</span>
+  <span data-t="ticks-12">Deposit: A 50% deposit is taken and is non-refundable once cutting starts.</span>
+  <span data-t="ticks-13">Lead time: The lead time given is an estimate.</span>
+  <span data-t="visit-22">New open days coming soon. Private bookings are always welcome.</span>
+  <span data-t="about-19">From my Open Studios portfolio  /  Swipe →</span>
+  <span data-t="about-21">MrNickPearson.Com / The Home of Mr Awesome / Greenham Road / Newbury / RG14 7HY</span>
+  <span data-t="comm-14">Desktop and interior pieces / Up to 60cm · 4 to 8 weeks</span>
+  <span data-t="comm-16">Room-scale sculpture / 60cm to 2m · 8 to 16 weeks</span>
+  <span data-t="comm-18">Bespoke commission / Any specification · timeline agreed</span>
+  <span data-t="comm-20">Corporate and public art / Large scale · on-site installation</span>
+  <span data-t="pop-01">Start a commission</span>
+  <span data-t="pop-02">Tell me the idea. A reply comes by email, usually within 24 hours.</span>
+  <span data-t="pop-15">Ask for one like this</span>
+  <span data-t="pop-16">A copy of (piece name). Tell me the colour and anything you would change.</span>
+  <span data-t="pop-17">Tick all three to send</span>
+  <span data-t="msg-01">Sending...  /  Received. A reply comes by email, usually within 24 hours.  /  That did not send. Please email art [at] mrnickpearson.com.</span>
+  <span data-t="msg-02">Please add a date, your name and a working email.  /  Received. Nicholas will reply by email.  /  That did not send. Please email art [at] mrnickpearson.com.</span>
+  <span data-t="msg-03">Please add your name, a working email and a message.  /  Message received. A reply will be with you within 24 hours.  /  That did not send. Please email art [at] mrnickpearson.com.</span>
+  <span data-t="msg-04">Please fill in: (list).</span>
+  <span data-t="msg-05">That date has already gone: (list).</span>
+  <span data-t="msg-06">(second) can't be before (first).</span>
+  <span data-t="msg-07">Please check your email address.</span>
+  <span data-t="gift-14">Received. If I can use them, I'll call or email to arrange it. Please don't drop anything off until I've said yes.</span>
+  <span data-t="gift-15">That did not send. Please email art [at] mrnickpearson.com.</span>
 </div>
 
 <script src="js/site.js"></script>
