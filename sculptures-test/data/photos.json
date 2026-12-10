@@ -1,1 +1,12 @@
-{}
+{
+  "WOO-REINDEER-A": [
+    "img/WOO-REINDEER-A-1.webp",
+    "img/WOO-REINDEER-A-2.webp",
+    "img/WOO-REINDEER-PAIR.webp"
+  ],
+  "WOO-REINDEER-B": [
+    "img/WOO-REINDEER-B-1.webp",
+    "img/WOO-REINDEER-B-2.webp",
+    "img/WOO-REINDEER-PAIR.webp"
+  ]
+}
