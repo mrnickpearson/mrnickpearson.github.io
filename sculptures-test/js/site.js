@@ -464,7 +464,7 @@
     if (p.outdoor) specs += spec(SL[5] || 'Outdoors', p.outdoor);
 
     var care = careLine(p, opt), careLabel = T('sheet-04').split('(')[0].trim() || 'Care:';
-    var price = p.status === 'sold' ? (p.willRemake && p.copyFrom ? priceLine(p) : '') : (opt ? money(opt.price) : priceLine(p));
+    var price = p.status === 'sold' ? (p.willRemake && p.copyFrom ? priceLine(p) : '') : (opt && opt.price ? money(opt.price) : priceLine(p));
 
     var buyArea = '';
     if (p.status === 'sold') {
