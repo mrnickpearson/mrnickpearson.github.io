@@ -1,6 +1,6 @@
 {
   "_README": "Built automatically from the Google Sheet MrNickPearsonCom Sculpture Master Sheet. Edit the sheet, not this file.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "settings": {
     "termsVersion": "T2-2026-12-08",
     "recordUrl": "https://script.google.com/macros/s/AKfycbxHys5flZAxKNm-Ml4MGT5dkcSHN_8eo0Ue3Qi8jJW1ju-or-11APEkr1VCHShptfHq5g/exec",
@@ -167,6 +167,12 @@
       "name": "UV paracord",
       "care": "Brush off dirt. UV colours fade in strong sun.",
       "outdoor": "UV paracord fades in strong sun."
+    },
+    "logs": {
+      "group": "WOO",
+      "name": "Logs and branches",
+      "care": "Untreated wood. Keep it dry, or bring it in after Christmas.",
+      "outdoor": "Untreated wood moves, cracks and weathers outside."
     }
   },
   "finishes": {
@@ -289,6 +295,78 @@
       "copyFrom": "£175",
       "photos": [
         "img/MET-SAM-SPIDER-A-1.webp"
+      ],
+      "video": ""
+    },
+    {
+      "code": "WOO-REINDEER-A",
+      "name": "Reindeer A",
+      "subtitle": "Logs and twigs, green antlers",
+      "status": "available",
+      "edition": "One of one",
+      "materials": [
+        "logs"
+      ],
+      "finish": "",
+      "options": [
+        {
+          "label": "As shown",
+          "price": "",
+          "stripe": ""
+        }
+      ],
+      "lead": "",
+      "story": "The shorter of the pair, with a spray of green thorny antlers, a stocky log body and a red bottle-top nose. Handmade in Newbury from logs and twigs, so no two are the same.",
+      "size": {
+        "h": "",
+        "w": "",
+        "d": ""
+      },
+      "weightKg": "",
+      "delivery": false,
+      "outdoor": "",
+      "willRemake": false,
+      "copyFrom": "",
+      "photos": [
+        "img/WOO-REINDEER-A-1.webp",
+        "img/WOO-REINDEER-A-2.webp",
+        "img/WOO-REINDEER-PAIR.webp"
+      ],
+      "video": ""
+    },
+    {
+      "code": "WOO-REINDEER-B",
+      "name": "Reindeer B",
+      "subtitle": "Logs and twigs, tall",
+      "status": "available",
+      "edition": "One of one",
+      "materials": [
+        "logs"
+      ],
+      "finish": "",
+      "options": [
+        {
+          "label": "As shown",
+          "price": "",
+          "stripe": ""
+        }
+      ],
+      "lead": "",
+      "story": "The tall one, with a long branch neck, forked bark antlers and a red bottle-top nose. Handmade in Newbury from logs and twigs, so no two are the same.",
+      "size": {
+        "h": "",
+        "w": "",
+        "d": ""
+      },
+      "weightKg": "",
+      "delivery": false,
+      "outdoor": "",
+      "willRemake": false,
+      "copyFrom": "",
+      "photos": [
+        "img/WOO-REINDEER-B-1.webp",
+        "img/WOO-REINDEER-B-2.webp",
+        "img/WOO-REINDEER-PAIR.webp"
       ],
       "video": ""
     }
