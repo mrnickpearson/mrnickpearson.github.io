@@ -1,1077 +1,437 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!-- =====================================================================
+     MrNickPearson.com - SCULPTURE PAGE - HOLDING PAGE (10 Dec 2026)
+     Shown while the new sculpture shop is being finished. When the new
+     shop goes live it replaces this file. The old page is exported to
+     Google Drive: _ MrNickPearson.com\_ SUPERSEDED\Old sculpture page -
+     export 10 Dec 2026.zip, and kept in the GitHub history.
+     Styles are copied in from the new shop so this page stands alone.
+     The email address is put together by the script at the bottom, so
+     robots reading this file cannot harvest it.
+     ===================================================================== -->
+<html lang="en-GB" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sculpture - Nick Pearson</title>
-  <meta name="description" content="Handmade metal sculpture by Nick Pearson, Newbury. Creatures welded from reclaimed steel. Available work, commissions and workshop progress.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<title>Sculpture - Nicholas Pearson</title>
+<meta name="description" content="Handmade sculpture by Nicholas Pearson, Newbury. The sculpture shop is being upgraded. Message me to buy a piece, commission one or visit the garden.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script>
+  (function () { var t = null; try { t = localStorage.getItem('np-theme'); } catch (e) {}
+    if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    if (t !== 'light' && t !== 'black') t = 'dark'; document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<style>
+/* ---- Styles copied from the new sculpture shop (css/site.css) ---- */
+/* =====================================================================
+   MrNickPearson.com - SCULPTURE TEST SITE - STYLES (build 2, 8 Dec 2026)
+   ---------------------------------------------------------------------
+   HOW THIS FILE IS LAID OUT (search for the capital headings):
+     1. COLOUR SETS AND FONTS - Charcoal, White, Black, seasonal colours
+     2. BASICS               - page, text, links
+     3. TOP BANNER + HEADER  - Open Studios strip, name, menu, colour button
+     4. SHOP                 - heading, quote box, filter pills, tiles
+     5. DETAIL SHEET         - the panel that opens when a piece is tapped
+     6. TICKS AND FORMS      - tick boxes, boxes, buttons, calendar and
+                               clock boxes, collection times, spam traps
+     7. VISIT THE GARDEN     - hours, open days, private bookings
+     8. ABOUT                - statement, swipe gallery, find the garden
+     9. COMMISSIONS / GIFT / SMALL PRINT / CONTACT / FOOTER
+    10. DESKTOP LAYOUT       - wider screens
+    11. HOVER EFFECTS        - only on devices with a mouse
+   Readability rules (agreed 6 Dec 2026): charcoal not pure black (except
+   the Black set he asked for), serif for headings only, never red/green
+   to mean available/sold.
+   ===================================================================== */
 
-  <style>
-    /* ─── THEME TOKENS (shared with the hub page) ───────────────────── */
-    :root[data-theme="dark"] {
-      --bg:           #080808;
-      --bg-surface:   #111111;
-      --bg-raised:    #161616;
-      --fg:           #e8e0d8;
-      --fg-muted:     #8a8078;
-      --accent:       #C07A28;
-      --accent-hover: #d4892e;
-      --border:       rgba(255,255,255,0.08);
-      --overlay:      rgba(0,0,0,0.88);
-      --toggle-bg:    #1e1e1e;
-      --shadow:       0 4px 32px rgba(0,0,0,0.6);
-      --header-bg:    rgba(8,8,8,0.82);
-      --modal-bg:     #111111;
-      --input-bg:     #1a1a1a;
-      --input-border: rgba(255,255,255,0.12);
-      --hero-fade:    linear-gradient(to bottom, rgba(8,8,8,0.25) 0%, rgba(8,8,8,0.15) 50%, rgba(8,8,8,0.95) 100%);
-    }
-    :root[data-theme="light"] {
-      --bg:           #f5f3f0;
-      --bg-surface:   #ffffff;
-      --bg-raised:    #faf8f5;
-      --fg:           #1a1814;
-      --fg-muted:     #6b6358;
-      --accent:       #a0621c;
-      --accent-hover: #b5711f;
-      --border:       rgba(0,0,0,0.10);
-      --overlay:      rgba(0,0,0,0.85);
-      --toggle-bg:    #e4e0da;
-      --shadow:       0 4px 32px rgba(0,0,0,0.12);
-      --header-bg:    rgba(245,243,240,0.86);
-      --modal-bg:     #ffffff;
-      --input-bg:     #f5f3f0;
-      --input-border: rgba(0,0,0,0.14);
-      --hero-fade:    linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.1) 50%, rgba(245,243,240,1) 100%);
-    }
+/* ---------- 1. COLOUR SETS AND FONTS ----------
+   Charcoal is the default. White and Black are picked with the colour
+   button (or White on a first visit from a phone in light mode).
+   --on-accent is the text colour on copper buttons. */
+:root{
+  --bg:#141414; --surface:#1c1c1c; --raised:#252525; --line:#2f2f2f; --deep:#101010;
+  --text:#ECE7DF; --muted:#A8A198; --accent:#C07A28; --accent-2:#f0c58c; --on-accent:#1a1208;
+  --accent-soft:rgba(192,122,40,.14); --slate:#4C6A86; --grey:#5d5d5d; --uv:#8a6bd1; --w3w:#a3302e; --w3w-text:#f2b8b5;
+  --banner-a:#2b1d0e; --banner-b:#3a2611; --banner-line:#5a3b17; --banner-text:#f3cf9d;
+  --photo:#222; --off:#3a3631; --off-text:#8f887e; --tick-line:#6b655d;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:Jost,"Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+}
+/* White (shown as a sun on the button) */
+[data-theme="light"]{
+  --bg:#ffffff; --surface:#f6f5f3; --raised:#eceae6; --line:#dcd8d2; --deep:#faf9f7;
+  --text:#1c1a18; --muted:#5c5750; --accent:#a0621c; --accent-2:#7a4a12; --on-accent:#ffffff;
+  --accent-soft:rgba(160,98,28,.10); --w3w-text:#a3302e;
+  --banner-a:#f3e6d3; --banner-b:#f7ecdc; --banner-line:#e2cba9; --banner-text:#7a4a12;
+  --photo:#e9e6e1; --off:#e3dfd8; --off-text:#8a8378; --tick-line:#b9b2a7;
+  color-scheme:light;
+}
+/* Black (shown as a dot on the button) */
+[data-theme="black"]{
+  --bg:#000000; --surface:#0a0a0a; --raised:#141414; --line:#232323; --deep:#050505;
+  --accent-soft:rgba(192,122,40,.16); --banner-a:#1a1207; --banner-b:#22170a; --banner-line:#3d2a12;
+  --photo:#111;
+}
+/* SEASONAL COLOURS: switched on with seasonalTheme on the Settings tab
+   (Off, Halloween or Christmas). Drafts only, to be designed properly later. */
+[data-season="halloween"]{ --accent:#d9731a; --accent-2:#f5a25b; --accent-soft:rgba(217,115,26,.16);
+  --banner-a:#2a1238; --banner-b:#3d1a52; --banner-line:#5b2a7a; --banner-text:#f5a25b; }
+[data-season="christmas"]{ --accent:#c9a227; --accent-2:#f0d77a; --accent-soft:rgba(201,162,39,.14);
+  --banner-a:#0f2a1c; --banner-b:#163a27; --banner-line:#245a3d; --banner-text:#f0d77a; }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--fg);
-      font-family: 'Jost', sans-serif; font-weight: 300;
-      line-height: 1.6; -webkit-font-smoothing: antialiased;
-      transition: background 0.3s ease, color 0.3s ease;
-    }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; }
+/* ---------- 2. BASICS ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.01em;line-height:1.05}
+a{color:var(--accent)}
+img{display:block;max-width:100%}
+section{scroll-margin-top:70px}
+.label{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:8px}
+.lede{color:var(--muted);margin-top:8px}
+.lede.small{font-size:14px}
+.hidden{display:none!important}
 
-    .label {
-      display: inline-block; font-size: 0.66rem; font-weight: 500;
-      letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent);
-    }
-    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; line-height: 1.1; }
-    h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); letter-spacing: 0.02em; margin-top: 0.75rem; }
-    h3 { font-size: 1.5rem; }
-    .lede { max-width: 560px; color: var(--fg-muted); margin-top: 1rem; font-size: 1.02rem; }
+/* ---------- 3. TOP BANNER + HEADER ---------- */
+.osbar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;padding:9px 14px;
+  background:linear-gradient(90deg,var(--banner-a),var(--banner-b),var(--banner-a));border-bottom:1px solid var(--banner-line);font-size:14px}
+.osbar a{color:var(--banner-text);text-decoration:none;font-weight:500}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.topleft{display:flex;align-items:center;gap:40px;min-width:0}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--text)}
+.brand b{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1}
+.brand span{font-size:11px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-top:5px}
+nav.menu{display:none;gap:26px;font-size:15px}
+nav.menu a{color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.menu a:focus-visible{color:var(--text)}
+.hbtns{display:flex;gap:8px}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:17px;cursor:pointer}
+.mobilemenu{position:fixed;inset:0;z-index:60;background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.mobilemenu a{font-family:var(--serif);font-size:32px;color:var(--text);text-decoration:none;padding:5px 0}
+.mobilemenu a.back{font-size:20px;margin-top:18px;color:var(--muted)}
+.mobilemenu .iconbtn{align-self:flex-end}
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
-    section { padding: 96px 0; }
-    .rule { border: 0; border-top: 1px solid var(--border); }
+/* ---------- 4. SHOP ---------- */
+.intro{padding:22px 18px 6px}
+.intro h1{font-size:44px}
+.quote{margin:16px 18px 2px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0}
+.quote q{font-family:var(--serif);font-size:22px;font-style:italic;line-height:1.25}
+.quote span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.pills{position:sticky;top:65px;z-index:20;display:flex;gap:8px;padding:12px 18px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;padding:7px 15px;border-radius:999px;border:1px solid var(--line);font:inherit;font-size:14px;color:var(--muted);background:var(--surface);cursor:pointer}
+.pill.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 14px 30px}
+.tile{background:var(--surface);border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0}
+.ph{position:relative;aspect-ratio:1/1;background:var(--photo)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.empty{display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;padding:12px;
+  background:repeating-linear-gradient(45deg,var(--raised) 0 10px,var(--surface) 10px 20px)}
+.badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.b-available{background:var(--accent);color:var(--on-accent)}
+.b-made-to-order{background:#1a1208cc;color:#f0c58c;border:1px solid var(--accent)}
+.b-pre-order{background:var(--slate);color:#fff}
+.b-sold{background:var(--grey);color:#fff}
+.meta{padding:10px 11px 12px}
+.meta h3{font-size:21px}
+.meta .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.meta .price{margin-top:6px;font-size:16px;font-weight:500;color:var(--accent)}
+.meta .price.s{color:var(--muted);font-weight:400}
+.copytile{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:12px;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.copytile h3{font-size:22px;color:var(--accent-2)}
+.copytile p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+.copytile .lnk{margin-top:10px;font-size:14px;color:var(--accent);font-weight:500}
+.empty-note{grid-column:1/-1;color:var(--muted);padding:20px 0}
 
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 13px 26px; border-radius: 3px; cursor: pointer; text-decoration: none;
-      font-family: 'Jost', sans-serif; font-size: 0.74rem; font-weight: 500;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      transition: background 0.2s, color 0.2s, border-color 0.2s;
-      border: 1px solid var(--accent);
-    }
-    .btn--solid { background: var(--accent); color: #fff; }
-    .btn--solid:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn--outline { background: transparent; color: var(--fg); }
-    .btn--outline:hover { background: var(--accent); color: #fff; }
+/* ---------- 5. DETAIL SHEET ---------- */
+.sheet-bg{position:fixed;inset:0;z-index:70;background:#000000c0;display:flex;align-items:flex-end;justify-content:center}
+.sheet{position:relative;width:100%;max-height:94vh;overflow-y:auto;background:var(--surface);border-radius:18px 18px 0 0;border-top:1px solid var(--line);
+  transform:translateY(100%);transition:transform .3s ease}
+.sheet-bg.open .sheet{transform:translateY(0)}
+.handle{width:44px;height:5px;border-radius:5px;background:var(--tick-line);margin:10px auto 6px}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;padding:4px 16px 10px}
+.sheet-top small{font-size:14px;color:var(--muted)}
+.x{width:36px;height:36px;border-radius:50%;background:var(--raised);border:none;color:var(--text);font-size:18px;cursor:pointer}
+.gal{position:relative;margin:0 16px;border-radius:12px;overflow:hidden;background:var(--photo)}
+.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-track img,.gal-track .vid{flex:none;width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:start}
+.gal-track .vid iframe{width:100%;height:100%;border:0}
+.count{position:absolute;top:10px;right:10px;font-size:12px;background:#000a;color:#fff;padding:3px 8px;border-radius:999px}
+.sb{padding:16px}
+.sb .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sb h2{font-size:34px}
+.code{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-top:6px}
+.bigprice{font-size:24px;font-weight:500;color:var(--accent);white-space:nowrap;text-align:right}
+.lead{font-size:14px;color:var(--muted);margin-top:4px;text-align:right}
+.story{color:var(--text);opacity:.9;margin-top:14px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.spec{background:var(--raised);border-radius:10px;padding:9px 11px;min-width:0}
+.spec small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.spec span{display:block;font-size:15px;overflow-wrap:anywhere}
+.care{margin-top:14px;background:var(--raised);border-left:3px solid var(--slate);border-radius:8px;padding:10px 12px;font-size:14px}
+.care b{font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.opt{padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--raised);font:inherit;font-size:14px;color:var(--text);cursor:pointer;text-align:left}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.soldbox{margin-top:16px;padding:14px;border-radius:12px;border:1px dashed var(--accent);background:var(--accent-soft)}
+.soldbox p{font-size:15px;margin-bottom:10px}
 
-    /* ─── HEADER ─────────────────────────────────────────────────────── */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--header-bg);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .hdr { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-    .wordmark { display: flex; flex-direction: column; gap: 1px; text-decoration: none; }
-    .wordmark-name {
-      font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 300;
-      letter-spacing: 0.12em; text-transform: uppercase; line-height: 1;
-    }
-    .wordmark-sub { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); }
-    nav.main { display: flex; gap: 32px; }
-    nav.main a {
-      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-      text-decoration: none; color: var(--fg-muted); transition: color 0.2s;
-    }
-    nav.main a:hover { color: var(--accent); }
-    .hdr-right { display: flex; align-items: center; gap: 12px; }
-    .theme-toggle, .cart-btn, .menu-btn {
-      background: var(--toggle-bg); border: 1px solid var(--border); border-radius: 50px;
-      padding: 6px 14px; cursor: pointer; color: var(--fg-muted);
-      font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 400;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      display: flex; align-items: center; gap: 8px; transition: border-color 0.2s, color 0.2s;
-    }
-    .theme-toggle:hover, .cart-btn:hover, .menu-btn:hover { color: var(--fg); border-color: var(--accent); }
-    .cart-count {
-      background: var(--accent); color: #fff; border-radius: 50px;
-      min-width: 18px; height: 18px; font-size: 0.62rem; font-weight: 500;
-      display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
-    }
-    .menu-btn { display: none; }
+/* ---------- 6. TICKS AND FORMS ---------- */
+.ticks{margin-top:18px}
+.ticks h4,.subhead,.qlabel{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:8px}
+.qlabel{margin:8px 0 2px}
+.req{color:var(--accent)}
+.tick{display:flex;gap:11px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--deep);cursor:pointer}
+.tick input{position:absolute;opacity:0;pointer-events:none}
+.tick .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--tick-line);margin-top:2px;display:grid;place-items:center;font-size:14px;color:var(--on-accent)}
+.tick input:checked + .box{background:var(--accent);border-color:var(--accent)}
+.tick input:checked + .box::after{content:"\2713"}
+.tick input:focus-visible + .box{outline:2px solid var(--accent-2);outline-offset:2px}
+.tick b{display:block;font-weight:500;font-size:15px}
+.tick p{font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+.fields{display:grid;gap:8px;margin-top:6px}
+.field,select.field,textarea.field{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:16px;color:var(--text);min-height:46px}
+.field::placeholder{color:var(--muted);opacity:1}
+select.field.empty{color:var(--muted)}
+textarea.field{min-height:96px;resize:vertical}
+.btn{display:block;text-align:center;padding:12px;border-radius:10px;border:1px solid var(--accent);color:var(--accent);font:inherit;font-weight:500;font-size:15px;background:transparent;text-decoration:none;cursor:pointer}
+.btn.solid,.buy{background:var(--accent);color:var(--on-accent);border:none}
+.btn.wide{margin-top:20px;width:100%}
+.buy{margin-top:14px;width:100%;border-radius:12px;padding:16px;font:inherit;font-size:17px;font-weight:500;cursor:pointer}
+.buy:disabled{background:var(--off);color:var(--off-text);cursor:not-allowed}
+.note{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+.note.left{text-align:left;margin:8px 0 4px}
+.msg{margin-top:12px;padding:12px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent);font-size:15px}
+.modal-bg{position:fixed;inset:0;z-index:80;background:#000000c0;display:flex;align-items:flex-end;justify-content:center}
+.modal{width:100%;max-height:94vh;overflow-y:auto;background:var(--surface);border-radius:18px 18px 0 0;padding:18px}
+.modal h3{font-size:30px;margin-bottom:6px}
+.modal .x{float:right}
 
-    /* mobile menu */
-    .mobile-menu {
-      position: fixed; inset: 0; z-index: 60; background: var(--bg);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s;
-    }
-    .mobile-menu.open { opacity: 1; pointer-events: all; }
-    .mobile-menu a {
-      font-family: 'Cormorant Garamond', serif; font-size: 2rem; letter-spacing: 0.08em;
-      text-transform: uppercase; text-decoration: none;
-    }
-    .mobile-menu .close-x {
-      position: absolute; top: 22px; right: 28px; background: none; border: none;
-      color: var(--fg-muted); font-size: 1.8rem; cursor: pointer;
-    }
+/* Smart forms (built from the Forms tab). Two columns: "half" boxes pair up. */
+.sf-body{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.sf-body > *{grid-column:1/-1;min-width:0}
+.sf-body > .half{grid-column:auto}
+.sf-body:empty{display:none}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1px solid var(--line);background:var(--raised);border-radius:10px;padding:10px 9px;font:inherit;font-size:14px;color:var(--text);text-align:center;cursor:pointer;line-height:1.35}
+.slot.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:500}
+.slot.wide{grid-column:1/-1}
+.daypick{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.daypick .pill{padding:7px 0;font-size:14px;text-align:center;min-width:0}
+/* Calendar and clock boxes: the words sit inside the box until a date or time is picked */
+.pick{position:relative;display:block;padding:0}
+.pick input{width:100%;height:100%;min-height:44px;border:0;background:transparent;font:inherit;font-size:16px;color:var(--text);padding:11px 12px;border-radius:10px;cursor:pointer}
+.pick .pk{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.pick.empty input{color:transparent}
+.pick.empty input:focus{color:var(--text)}
+.pick.empty:focus-within .pk,.pick:not(.empty) .pk{display:none}
+.pick input{position:relative}
+/* The browser's own small calendar or clock icon is stretched invisibly over the whole box,
+   so a tap or click anywhere on the box opens the calendar or clock */
+.pick input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+/* what3words box with its Find yours link just under it, on the right */
+.w3wfind{display:block;text-align:right;margin-top:4px;font-size:14px;color:var(--accent);text-decoration:none;font-weight:500}
+.sfnote{background:var(--raised);border-radius:10px;padding:11px 12px;font-size:14px}
+.goto{margin-top:4px}
+.bad,.pick.bad{border-color:var(--accent-2)!important;box-shadow:0 0 0 1px var(--accent-2)}
+.choices.bad,.daypick.bad{border-radius:10px;outline:2px solid var(--accent-2);outline-offset:3px;box-shadow:none}
+/* Spam traps: hidden from people, filled in by robots */
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+/* Collection times on the detail sheet */
+.collect{margin-top:16px}
+.collect .choices{grid-template-columns:1fr 1fr}
+.collect-note{margin-top:14px;font-size:14px;color:var(--muted)}
 
-    /* ─── HERO ───────────────────────────────────────────────────────── */
-    .hero {
-      position: relative; min-height: 78vh; display: flex; align-items: flex-end;
-      padding: 0 0 72px; overflow: hidden;
-    }
-    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .hero-fade { position: absolute; inset: 0; background: var(--hero-fade); }
-    .hero-inner { position: relative; z-index: 2; }
-    .hero h1 {
-      font-size: clamp(3rem, 9vw, 6.5rem); letter-spacing: 0.06em; text-transform: uppercase;
-      color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,0.5);
-    }
-    :root[data-theme="light"] .hero h1 { color: #fff; }
-    .hero p {
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: #e8e0d8; max-width: 520px;
-      margin-top: 14px; text-shadow: 0 1px 12px rgba(0,0,0,0.6);
-    }
-    .hero-cta { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
-    .hero .btn--outline { color: #fff; border-color: rgba(255,255,255,0.5); }
-    .hero .btn--outline:hover { background: var(--accent); border-color: var(--accent); }
+/* ---------- 7. VISIT THE GARDEN ---------- */
+.visit{padding:30px 18px 36px;border-top:1px solid var(--line);background:var(--deep)}
+.visit h2{font-size:38px}
+.hours{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hrs{flex:1;min-width:150px;background:var(--raised);border-radius:10px;padding:10px 12px}
+.hrs small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hrs b{font-weight:500}
+.hrs.uv{border-left:3px solid var(--uv)}
+.days{margin-top:18px}
+.day{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--surface)}
+.day b{font-weight:500}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);border:1px solid var(--accent)}
+.btnrow{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.pb{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pb h3{font-size:28px}
+.pb > p{color:var(--muted);font-size:15px;margin:4px 0 12px}
+.sf-types{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{padding:8px 13px;border-radius:999px;border:1px solid var(--line);font:inherit;font-size:14px;color:var(--muted);background:var(--deep);cursor:pointer}
+.chip.on{border-color:var(--accent);color:var(--on-accent);background:var(--accent);font-weight:500}
 
-    /* ─── GALLERY ────────────────────────────────────────────────────── */
-    .gallery { columns: 3; column-gap: 16px; margin-top: 44px; }
-    .g-item {
-      break-inside: avoid; margin-bottom: 16px; border-radius: 3px; overflow: hidden;
-      cursor: zoom-in; background: var(--bg-surface); position: relative;
-    }
-    .g-item img { width: 100%; transition: transform 0.6s ease, opacity 0.3s; }
-    .g-item:hover img { transform: scale(1.03); }
+/* ---------- 8. ABOUT ---------- */
+.about-hero{height:300px;background:var(--photo) center/cover;position:relative}
+.about-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg))}
+.about{padding:0 18px 30px;position:relative;margin-top:-60px;z-index:1}
+.about h2{font-size:44px}
+.role{color:var(--accent);font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.disciplines{font-size:13px;color:var(--muted);margin-top:6px}
+.stmt{margin-top:16px}
+.stmt p{margin-bottom:12px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.strip{margin:22px -18px 4px;padding:0 18px}
+.strip .subhead{display:flex;justify-content:space-between;gap:10px}
+.strip .subhead .swipe{color:var(--accent);letter-spacing:.04em;text-transform:none}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.card{flex:none;width:72%;scroll-snap-align:start}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--photo)}
+.card p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}
+.find{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px}
+.find h3{font-size:28px;margin-bottom:8px}
+.addr{line-height:1.6}
+.w3w{display:inline-block;margin-top:12px;padding:10px 14px;border-radius:10px;border:1px solid var(--w3w);color:var(--w3w-text);font-weight:500;text-decoration:none}
 
-    /* ─── SHOP ───────────────────────────────────────────────────────── */
-    .shop-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-    .pgrid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px;
-    }
-    .pc { scroll-margin-top: 90px;
-      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 3px;
-      overflow: hidden; display: flex; flex-direction: column;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-    .pc:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .pc-img { aspect-ratio: 1; background: var(--bg-raised); position: relative; overflow: hidden; }
-    .pc-img img { width: 100%; height: 100%; object-fit: cover; }
-    .pc-badge {
-      position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); color: #fff;
-      font-size: 0.56rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 9px; border-radius: 2px;
-    }
-    .pc-badge.sold { background: var(--accent); }
-    .pc-badge.ltd { background: #fff; color: #000; }
-    .pc-placeholder {
-      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; gap: 6px; color: var(--fg-muted);
-    }
-    .pc-placeholder span:first-child {
-      font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; color: var(--accent); line-height: 1;
-    }
-    .pc-placeholder span:last-child { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; }
-    .pc-info { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .pc-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; }
-    .pc-sub { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); }
-    .pc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; }
-    .pc-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
-    .pc-add {
-      background: transparent; border: 1px solid var(--accent); color: var(--fg); cursor: pointer;
-      padding: 7px 14px; border-radius: 2px; font-family: 'Jost', sans-serif;
-      font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; transition: background 0.2s, color 0.2s;
-    }
-    .pc-add:hover { background: var(--accent); color: #fff; }
-    .pc-opt { margin-top: 8px; width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 3px; padding: 7px 9px; font-family: 'Jost', sans-serif; font-size: 0.78rem; color: var(--fg); -webkit-appearance: none; }
-    .pc-opt option { background: var(--modal-bg); }
-    .swatches { display: flex; gap: 6px; margin-top: 8px; }
-    .swatches span { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.25); }
-    .pc-add[disabled] { opacity: 0.4; cursor: default; }
-    .pc-add[disabled]:hover { background: transparent; color: var(--fg); }
-    .shop-note { margin-top: 28px; font-size: 0.74rem; color: var(--fg-muted); }
+/* ---------- 9. COMMISSIONS / GIFT / SMALL PRINT / CONTACT / FOOTER ---------- */
+.block{padding:30px 18px;border-top:1px solid var(--line)}
+.block h2{font-size:36px}
+.steps{display:grid;gap:10px;margin-top:16px}
+.step{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.step-n{font-family:var(--serif);font-size:26px;color:var(--accent);line-height:1}
+.step h4{font-weight:500}
+.step p{font-size:14px;color:var(--muted)}
+.ptable{margin-top:16px;border-top:1px solid var(--line)}
+.prow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.prow small{display:block;color:var(--muted);font-size:13px}
+.prow b{color:var(--accent);font-weight:500;white-space:nowrap}
+.gift-wrap h3{font-size:26px;margin:22px 0 4px}
+.gift-wrap .btn.solid{margin-top:12px}
+.wish{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.wish b{display:block;font-weight:500}
+.wish p{font-size:14px;color:var(--muted);margin-top:2px}
+.wish a{display:inline-block;margin-top:6px;font-size:14px;font-weight:500}
+details.pol{border:1px solid var(--line);border-radius:10px;margin-top:8px;background:var(--surface)}
+details.pol summary{padding:13px 14px;cursor:pointer;font-weight:500}
+details.pol .in{padding:0 14px 14px;font-size:15px;color:var(--text)}
+details.pol h5{font-size:14px;margin:12px 0 4px;color:var(--accent-2);font-weight:500}
+details.pol ul{padding-left:18px}
+.callout{margin-top:16px;border-left:3px solid var(--accent);padding:10px 12px;background:var(--surface);border-radius:0 10px 10px 0;font-size:15px}
+footer.foot{border-top:1px solid var(--line);padding:26px 18px 34px;background:var(--deep)}
+.socials{display:flex;flex-wrap:wrap;gap:8px}
+.soc{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;color:var(--text);text-decoration:none}
+.soc.w3wsoc{border-color:var(--w3w);color:var(--w3w-text)}
+.fine{color:var(--muted);font-size:13px;margin-top:14px;line-height:1.6}
+.fine a{color:var(--muted)}
 
-    /* ─── CART DRAWER ────────────────────────────────────────────────── */
-    .drawer-bg {
-      position: fixed; inset: 0; background: var(--overlay); z-index: 80;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s;
-    }
-    .drawer-bg.open { opacity: 1; pointer-events: all; }
-    .drawer {
-      position: fixed; top: 0; right: 0; height: 100%; width: 100%; max-width: 420px; z-index: 90;
-      background: var(--modal-bg); border-left: 1px solid var(--border);
-      transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
-      display: flex; flex-direction: column;
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head { padding: 24px 28px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-    .drawer-head h3 { font-size: 1.5rem; }
-    .drawer-body { padding: 20px 28px; overflow-y: auto; flex: 1; }
-    .ci { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
-    .ci-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; }
-    .ci-meta { font-size: 0.72rem; color: var(--fg-muted); margin-top: 3px; }
-    .ci-rm { background: none; border: none; color: var(--fg-muted); cursor: pointer; font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; }
-    .ci-rm:hover { color: var(--accent); }
-    .cart-empty { color: var(--fg-muted); text-align: center; padding: 40px 0; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
-    .drawer-foot { padding: 20px 28px 28px; border-top: 1px solid var(--border); }
-    .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
-    .cart-total span:last-child { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
-    .cart-how { font-size: 0.7rem; color: var(--fg-muted); margin-top: 12px; line-height: 1.55; }
-    #paypal-container { margin-top: 12px; }
-    .close-x { background: none; border: none; color: var(--fg-muted); font-size: 1.6rem; line-height: 1; cursor: pointer; }
-    .close-x:hover { color: var(--fg); }
+/* ---------- 10. DESKTOP LAYOUT ---------- */
+@media (min-width:900px){
+  section{scroll-margin-top:92px}
+  header.top{padding:16px 48px}
+  nav.menu{display:flex}
+  #menuBtn{display:none}
+  .shop-top{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;padding:36px 48px 6px}
+  .intro{padding:0}
+  .intro h1{font-size:60px}
+  .intro .lede{font-size:18px}
+  .quote{margin:0}
+  .pills{padding:14px 48px;top:75px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:20px;padding:24px 48px 50px}
+  .sheet-bg,.modal-bg{align-items:center}
+  .sheet{max-width:1080px;border-radius:18px;max-height:90vh;display:grid;grid-template-columns:1.05fr 1fr;transform:translateY(30px);opacity:0;transition:transform .25s,opacity .25s}
+  .sheet-bg.open .sheet{transform:none;opacity:1}
+  .sheet .handle,.sheet-top small{display:none}
+  .sheet-top{position:absolute;right:8px;top:8px;z-index:2}
+  .gal{margin:20px;align-self:start}
+  .sb{padding:26px 28px 26px 8px}
+  .sb .row{padding-right:44px}
+  .collect .choices{grid-template-columns:repeat(4,1fr)}
+  .modal{max-width:680px;border-radius:18px}
+  .sf-body > .dhalf{grid-column:auto}
+  .visit,.block{padding:50px 48px 60px}
+  .visit-in{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .visit h2{font-size:52px}
+  .btnrow{flex-direction:row}
+  .btnrow .btn{flex:1}
+  .pb{margin-top:0}
+  .about-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;padding:48px}
+  .about-hero{height:auto;aspect-ratio:4/3;align-self:start;border-radius:16px}
+  .about-hero::after{display:none}
+  .about{margin-top:0;padding:0}
+  .about h2{font-size:60px}
+  .strip{margin:26px 0 4px;padding:0}
+  .card{width:31%}
+  .comm-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .gift-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+  .gift-wrap h2{font-size:56px}
+  footer.foot{padding:30px 48px 40px}
+}
+@media (min-width:900px) and (max-width:1180px){
+  .topleft{gap:24px}
+  nav.menu{gap:16px;font-size:14px}
+}
 
-    /* ─── COMMISSIONS ────────────────────────────────────────────────── */
-    .comm { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: start; }
-    .steps { margin-top: 36px; display: grid; gap: 22px; }
-    .step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
-    .step-n { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--accent); line-height: 1; padding-top: 2px; }
-    .step h4 { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.82rem; letter-spacing: 0.06em; }
-    .step p { font-size: 0.86rem; color: var(--fg-muted); margin-top: 3px; }
-    .ptable { margin-top: 20px; border-top: 1px solid var(--border); }
-    .prow { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
-    .prow-l { font-size: 0.92rem; }
-    .prow-s { font-size: 0.7rem; color: var(--fg-muted); letter-spacing: 0.08em; margin-top: 2px; }
-    .prow-p { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; white-space: nowrap; }
-    .comm-note { font-size: 0.74rem; color: var(--fg-muted); margin-top: 18px; }
+/* ---------- 11. HOVER EFFECTS (mouse only, so phones never get stuck) ---------- */
+@media (hover:hover){
+  .tile{transition:transform .2s,border-color .2s,box-shadow .2s}
+  .tile:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 10px 30px #0006}
+  .tile:hover .ph::after{content:"View details";position:absolute;left:0;right:0;bottom:0;padding:10px;background:linear-gradient(transparent,#000c);font-size:14px;text-align:center;color:#fff}
+  nav.menu a:hover{color:var(--text)}
+  .btn:hover,.slot:hover,.chip:hover{filter:brightness(1.12)}
+}
 
-    /* ─── BENCH STRIP ────────────────────────────────────────────────── */
-    .bench { background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .strip {
-      display: flex; gap: 14px; overflow-x: auto; margin-top: 36px; padding-bottom: 12px;
-      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
-    }
-    .strip img {
-      height: 260px; width: auto; flex: 0 0 auto; border-radius: 3px; scroll-snap-align: start;
-      filter: saturate(0.92); transition: filter 0.3s;
-    }
-    .strip img:hover { filter: saturate(1); }
-
-    /* ─── POLICIES ───────────────────────────────────────────────────── */
-    .pol { margin-top: 36px; border-top: 1px solid var(--border); max-width: 820px; }
-    .pol-item { border-bottom: 1px solid var(--border); }
-    .pol-btn {
-      width: 100%; background: none; border: none; color: var(--fg); cursor: pointer; text-align: left;
-      padding: 20px 0; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .pol-btn::after { content: "+"; color: var(--accent); font-size: 1.5rem; transition: transform 0.25s; }
-    .pol-item.open .pol-btn::after { transform: rotate(45deg); }
-    .pol-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-    .pol-item.open .pol-body { max-height: 1600px; }
-    .pol-body-in { padding: 0 0 24px; font-size: 0.86rem; color: var(--fg-muted); }
-    .pol-body-in h5 { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg); margin: 18px 0 6px; }
-    .pol-body-in h5:first-child { margin-top: 0; }
-    .pol-body-in p + p { margin-top: 8px; }
-    .pol-body-in ul { padding-left: 18px; }
-    .pol-body-in li + li { margin-top: 5px; }
-    .pol-body-in strong { color: var(--fg); font-weight: 400; }
-
-    /* ─── CONTACT ────────────────────────────────────────────────────── */
-    .ct { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
-    .ct-details { margin-top: 32px; display: grid; gap: 18px; }
-    .ct-detail span { display: block; }
-    .ct-detail .k { font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
-    .ct-detail .v { font-size: 0.95rem; margin-top: 2px; }
-    .ct-detail a { text-decoration: none; }
-    .ct-detail a:hover { color: var(--accent); }
-    .side-note { margin-top: 40px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 3px; font-size: 0.78rem; color: var(--fg-muted); }
-    .side-note a { color: var(--accent); text-decoration: none; }
-
-    /* ─── FORMS ──────────────────────────────────────────────────────── */
-    .form-row { margin-bottom: 16px; }
-    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .form-row label { display: block; font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 7px; }
-    .form-row input, .form-row textarea, .form-row select {
-      width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 3px;
-      padding: 11px 13px; font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 300; color: var(--fg);
-      transition: border-color 0.2s; -webkit-appearance: none;
-    }
-    .form-row input:focus, .form-row textarea:focus, .form-row select:focus { outline: none; border-color: var(--accent); }
-    .form-row textarea { resize: vertical; min-height: 110px; }
-    .form-row select option { background: var(--modal-bg); }
-    .submit-btn {
-      width: 100%; padding: 14px; background: var(--accent); color: #fff; border: none; border-radius: 3px;
-      font-family: 'Jost', sans-serif; font-size: 0.74rem; font-weight: 500; letter-spacing: 0.22em;
-      text-transform: uppercase; cursor: pointer; transition: background 0.2s;
-    }
-    .submit-btn:hover { background: var(--accent-hover); }
-    .form-note { margin-top: 12px; font-size: 0.7rem; color: var(--fg-muted); text-align: center; }
-    .form-success { display: none; text-align: center; padding: 30px 0; }
-    .form-success p { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--accent); }
-    .form-success small { font-size: 0.78rem; color: var(--fg-muted); display: block; margin-top: 6px; }
-
-    /* ─── MODAL ──────────────────────────────────────────────────────── */
-    .modal-overlay {
-      position: fixed; inset: 0; background: var(--overlay); z-index: 100;
-      display: flex; align-items: center; justify-content: center; padding: 24px;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s;
-    }
-    .modal-overlay.open { opacity: 1; pointer-events: all; }
-    .modal {
-      background: var(--modal-bg); border: 1px solid var(--border); border-radius: 4px;
-      padding: 40px 36px 34px; width: 100%; max-width: 520px; position: relative;
-      max-height: 92vh; overflow-y: auto;
-      transform: translateY(16px); transition: transform 0.25s;
-    }
-    .modal-overlay.open .modal { transform: translateY(0); }
-    .modal .close-x { position: absolute; top: 16px; right: 20px; }
-    .modal h3 { font-size: 1.7rem; margin-bottom: 6px; }
-    .modal-intro { font-size: 0.84rem; color: var(--fg-muted); margin-bottom: 26px; line-height: 1.6; }
-
-    /* ─── LIGHTBOX ───────────────────────────────────────────────────── */
-    .lb { position: fixed; inset: 0; z-index: 110; background: rgba(0,0,0,0.94); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-    .lb.open { opacity: 1; pointer-events: all; }
-    .lb img { max-width: 94vw; max-height: 90vh; object-fit: contain; border-radius: 2px; }
-    .lb-x, .lb-prev, .lb-next { position: absolute; background: none; border: none; color: #fff; cursor: pointer; opacity: 0.75; font-size: 2rem; line-height: 1; }
-    .lb-x:hover, .lb-prev:hover, .lb-next:hover { opacity: 1; }
-    .lb-x { top: 20px; right: 28px; }
-    .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
-    .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
-
-    /* ─── FOOTER ─────────────────────────────────────────────────────── */
-    footer { padding: 36px 0; border-top: 1px solid var(--border); }
-    .ft { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-    .ft span, .ft a { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); text-decoration: none; }
-    .ft a:hover { color: var(--accent); }
-    .ft-links { display: flex; gap: 22px; flex-wrap: wrap; }
-    .ft-small { margin-top: 14px; font-size: 0.64rem; color: var(--fg-muted); letter-spacing: 0.04em; }
-
-    /* ─── REVEAL ─────────────────────────────────────────────────────── */
-    .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .rv.in { opacity: 1; transform: none; }
-
-    /* ─── RESPONSIVE ─────────────────────────────────────────────────── */
-    @media (max-width: 1000px) {
-      .pgrid { grid-template-columns: repeat(3, 1fr); }
-      .comm, .ct { grid-template-columns: 1fr; gap: 44px; }
-    }
-    @media (max-width: 760px) {
-      .container { padding: 0 20px; }
-      section { padding: 68px 0; }
-      nav.main { display: none; }
-      .menu-btn { display: flex; }
-      .theme-toggle span.t-label { display: none; }
-      .wordmark-name { font-size: 1rem; white-space: nowrap; letter-spacing: 0.1em; }
-      .wordmark-sub { font-size: 0.5rem; }
-      .hdr { height: 62px; }
-      .hdr-right { gap: 6px; }
-      .theme-toggle, .cart-btn, .menu-btn { padding: 5px 9px; font-size: 0.6rem; letter-spacing: 0.1em; gap: 5px; }
-      .cart-count { min-width: 16px; height: 16px; font-size: 0.58rem; }
-      .hero { min-height: 70vh; padding-bottom: 48px; }
-      .gallery { columns: 2; column-gap: 10px; }
-      .g-item { margin-bottom: 10px; }
-      .pgrid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .pc-info { padding: 12px 12px 14px; }
-      .pc-name { font-size: 1.1rem; }
-      .form-2 { grid-template-columns: 1fr; gap: 0; }
-      .strip img { height: 200px; }
-      .modal { padding: 32px 22px 26px; }
-      .ft { flex-direction: column; align-items: flex-start; }
-    }
-    @media (max-width: 420px) {
-      .pgrid { grid-template-columns: 1fr 1fr; }
-      .pc-foot { flex-direction: column; align-items: flex-start; gap: 10px; }
-    }
-  </style>
+/* ---- Holding page only ---- */
+.hold{max-width:760px;margin:0 auto;padding:26px 18px 40px}
+.hold-photo{height:260px;border-radius:14px;background:var(--photo) url(images/holding-uv.webp) center/cover;position:relative;overflow:hidden}
+.hold-photo span{position:absolute;left:12px;bottom:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:#000b;color:#f3cf9d;padding:5px 10px;border-radius:999px}
+.hold h1{font-size:44px;margin-top:22px}
+.hold .lede{font-size:18px}
+.hold .card2{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px}
+.hold .card2 h3{font-size:26px;margin-bottom:4px}
+.hold .card2 p{color:var(--muted);font-size:15px}
+.hold .btn{margin-top:12px}
+.hold .small{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+@media (min-width:900px){.hold{padding:48px 0 60px}.hold-photo{height:340px}.hold h1{font-size:60px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+</style>
 </head>
 <body>
-
-<!-- ═══════════════ HEADER ═══════════════ -->
-<header>
-  <div class="container hdr">
-    <a class="wordmark" href="/" aria-label="Back to the Nick Pearson hub">
-      <span class="wordmark-name">Nick Pearson</span>
-      <span class="wordmark-sub">Sculpture</span>
-    </a>
-    <nav class="main" aria-label="Page sections">
-      <a href="#work">Work</a>
-      <a href="#shop">Shop</a>
-      <a href="#commissions">Commissions</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="hdr-right">
-      <button class="cart-btn" id="cartBtn" aria-label="Open basket">Basket <span class="cart-count" id="cartCount">0</span></button>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour mode">
-        <span id="toggleIcon">&#9728;</span><span class="t-label" id="toggleLabel">Light mode</span>
-      </button>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
-    </div>
-  </div>
+<div class="osbar"><a href="https://www.open-studios.org.uk/portfolio-2027/nicholas-pearson/" target="_blank" rel="noopener">Open Studios 8 to 16 May 2027</a></div>
+<header class="top">
+  <div class="topleft"><a class="brand" href="/"><b>MrNickPearson.Com</b><span>Sculpture &middot; Newbury</span></a></div>
+  <div class="hbtns"><button class="iconbtn" id="themeBtn" aria-label="Change colours">&#9790;</button></div>
 </header>
-
-<div class="mobile-menu" id="mobileMenu">
-  <button class="close-x" id="menuClose" aria-label="Close menu">&times;</button>
-  <a href="#work">Work</a>
-  <a href="#shop">Shop</a>
-  <a href="#commissions">Commissions</a>
-  <a href="#contact">Contact</a>
-  <a href="/" style="font-size:1.1rem;color:var(--fg-muted);letter-spacing:0.2em;font-family:'Jost',sans-serif;">Back to hub</a>
-</div>
-
-<!-- ═══════════════ HERO ═══════════════ -->
-<section class="hero">
-  <img class="hero-img" src="images/sc-hero.jpg" alt="Welded steel spider and ant lit under UV against a garden fence">
-  <div class="hero-fade"></div>
-  <div class="container hero-inner">
-    <span class="label" style="color:#fff;opacity:0.85;">Newbury, Berkshire</span>
-    <h1>Sculpture</h1>
-    <p>Creatures welded from reclaimed steel. Some of them glow.</p>
-    <div class="hero-cta">
-      <a href="#shop" class="btn btn--solid">Available work</a>
-      <a href="#commissions" class="btn btn--outline">Commission a piece</a>
+<main class="hold">
+  <div class="hold-photo" role="img" aria-label="UV spider and ant sculptures glowing at night"><span>Coming soon</span></div>
+  <h1>Currently upgrading this site</h1>
+  <p class="lede">I'm rebuilding my sculpture shop so you can see every piece properly, pick your colour and buy online. Please check back soon.</p>
+  <div class="two">
+    <div class="card2">
+      <h3>Want a piece now?</h3>
+      <p>Buying, commissions or a garden visit: message me and I'll reply, usually within 24 hours.</p>
+      <a class="btn solid" id="mailBtn" data-u="art" data-d="mrnickpearson.com">Email art [at] mrnickpearson.com</a>
+      <p class="small">Message &#9989; | Please do not call &#128245;</p>
+    </div>
+    <div class="card2">
+      <h3>See the work</h3>
+      <p>Photos of finished pieces and my Open Studios portfolio.</p>
+      <a class="btn" href="https://www.facebook.com/MrNickPearsonCom" target="_blank" rel="noopener">Facebook &#8599;</a>
+      <a class="btn" href="https://www.open-studios.org.uk/portfolio-2027/nicholas-pearson/" target="_blank" rel="noopener">Open Studios portfolio &#8599;</a>
     </div>
   </div>
-</section>
-
-<!-- ═══════════════ WORK / GALLERY ═══════════════ -->
-<section id="work">
-  <div class="container">
-    <div class="rv">
-      <span class="label">The Work</span>
-      <h2>Made by one pair of hands</h2>
-      <p class="lede">Scrap tools, cutlery, chain and offcuts, cut and welded into insects, animals and the occasional oddity. Every piece is a one-off. Click any image to see it properly.</p>
-    </div>
-    <div class="gallery rv" id="gallery">
-            <div class="g-item"><img src="images/sc-gallery-01.jpg" alt="Spider in coloured rope and steel under UV" loading="lazy"></div>
-      <div class="g-item"><img src="images/sc-gallery-02.jpg" alt="Two welded creatures lit in pink and green UV" loading="lazy"></div>
-      <div class="g-item"><img src="images/sc-gallery-03.jpg" alt="Wall-mounted piece against a UV painted backdrop" loading="lazy"></div>
-      <div class="g-item"><img src="images/sc-gallery-04.jpg" alt="Insect form under UV, green and pink light" loading="lazy"></div>
-      <div class="g-item"><img src="images/sc-gallery-05.jpg" alt="Jaw with teeth, wall-mounted, under UV" loading="lazy"></div>
-      <div class="g-item"><img src="images/sc-gallery-06.jpg" alt="Spider and ant on the garden fence at night" loading="lazy"></div>
-      <div class="g-item"><img src="images/sc-gallery-07.jpg" alt="Green spider and orange ant under UV" loading="lazy"></div>
-      <div class="g-item"><img src="images/sc-gallery-08.jpg" alt="Steel roses in a vase" loading="lazy"></div>
-      <div class="g-item"><img src="images/sc-gallery-09.jpg" alt="Single steel rose" loading="lazy"></div>
-      <div class="g-item"><img src="images/sc-gallery-10.jpg" alt="Painted spider on the workshop floor" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<hr class="rule">
-
-<!-- ═══════════════ SHOP ═══════════════ -->
-<section id="shop">
-  <div class="container">
-    <div class="shop-head rv">
-      <div>
-        <span class="label">Available Work</span>
-        <h2>Buy direct from the maker</h2>
-        <p class="lede">Prices include UK delivery and a signed certificate. Add what you want to the basket and send the order through. A PayPal invoice comes back by email, nothing is charged until you approve it. Made-to-order pieces take two to four weeks.</p>
-      </div>
-    </div>
-
-    <div class="pgrid rv">
-
-      <div class="pc" id="scorpion">
-        <div class="pc-img">
-          <img src="https://static.wixstatic.com/media/7c5c84_b367fa37af80434aa9dd61002cab4c2a~mv2.jpg" alt="Scorpion sculpture with forceps legs" loading="lazy">
-          <span class="pc-badge">One of one</span>
-        </div>
-        <div class="pc-info">
-          <div class="pc-name">Scorpion</div>
-          <div class="pc-sub">Forceps legs &middot; Steel</div>
-          <div class="pc-foot"><span class="pc-price">&pound;125</span><button class="pc-add" onclick="addToCart('scorpion','Scorpion (forceps legs)',125)">Add</button></div>
-        </div>
-      </div>
-
-      <div class="pc" id="super-dragonfly">
-        <div class="pc-img">
-          <img src="https://static.wixstatic.com/media/7c5c84_632bd2bc39c2415981fae17f9e0f37e2~mv2.jpg" alt="Super Dragonfly sculpture" loading="lazy">
-          <span class="pc-badge">Small run</span>
-        </div>
-        <div class="pc-info">
-          <div class="pc-name">Super Dragonfly</div>
-          <div class="pc-sub">Made to order &middot; Only a handful left in the materials</div>
-          <div class="pc-foot"><span class="pc-price">&pound;150</span><button class="pc-add" onclick="addToCart('super-dragonfly','Super Dragonfly (made to order)',150)">Add</button></div>
-        </div>
-      </div>
-
-      <div class="pc" id="giraffe">
-        <div class="pc-img">
-          <img src="https://static.wixstatic.com/media/7c5c84_e6f09450cabe4eb7af728a8f60a673bc~mv2.jpg" alt="Giraffe steel sculpture" loading="lazy">
-          <span class="pc-badge">Made to order</span>
-        </div>
-        <div class="pc-info">
-          <div class="pc-name">Giraffe</div>
-          <div class="pc-sub">Raw steel or painted</div>
-          <select class="pc-opt" id="giraffe-finish" aria-label="Giraffe finish">
-            <option value="raw|110">Raw steel, &pound;110</option>
-            <option value="neon green|130">Neon green, &pound;130</option>
-            <option value="fuchsia pink|130">Fuchsia pink, &pound;130</option>
-            <option value="orange|130">Orange, &pound;130</option>
-            <option value="red|130">Red, &pound;130</option>
-          </select>
-          <div class="swatches" aria-hidden="true"><span style="background:#39ff14"></span><span style="background:#ff1dce"></span><span style="background:#ff6a00"></span><span style="background:#ff1a1a"></span></div>
-          <div class="pc-foot"><span class="pc-price">From &pound;110</span><button class="pc-add" onclick="addGiraffe()">Add</button></div>
-        </div>
-      </div>
-
-      <div class="pc" id="bizzy-bee">
-        <div class="pc-img">
-          <img src="images/sc-bizzy-bee.jpg" alt="Bizzy Bee, a steel and surgical forceps sculpture, in the grass" loading="lazy">
-          <span class="pc-badge sold">v1 sold</span>
-        </div>
-        <div class="pc-info">
-          <div class="pc-name">Bizzy Bee</div>
-          <div class="pc-sub">v2 to order &middot; Same character, new design</div>
-          <div class="pc-foot"><span class="pc-price">&pound;150</span><button class="pc-add" onclick="addToCart('bizzy-bee-v2','Bizzy Bee v2 (pre-order)',150)">Pre-order</button></div>
-        </div>
-      </div>
-
-      <div class="pc" id="dragonfly-mini">
-        <div class="pc-img">
-          <img src="https://static.wixstatic.com/media/7c5c84_afdc79343c664954ba6eb93776267197~mv2.jpg" alt="Dragonfly Mini Bad Boys sculpture" loading="lazy">
-          <span class="pc-badge">Made to order</span>
-        </div>
-        <div class="pc-info">
-          <div class="pc-name">Dragonfly Mini Bad Boys</div>
-          <div class="pc-sub">Socket sets and springs &middot; Each one different</div>
-          <div class="pc-foot"><span class="pc-price">&pound;125</span><button class="pc-add" onclick="addToCart('dragonfly-mini','Dragonfly Mini Bad Boys (made to order)',125)">Add</button></div>
-        </div>
-      </div>
-
-      <div class="pc" id="sam-the-spider">
-        <div class="pc-img">
-          <img src="images/sc-sam-the-spider.jpg" alt="Sam the Spider, a steel spider welded from surgical instruments, in the grass" loading="lazy">
-          <span class="pc-badge sold">Original sold</span>
-        </div>
-        <div class="pc-info">
-          <div class="pc-name">Sam the Spider</div>
-          <div class="pc-sub">Surgical instruments, welded &middot; Made to order &middot; Each one a little different</div>
-          <select class="pc-opt" id="sam-finish" aria-label="Sam the Spider finish">
-            <option value="raw|175">Raw stainless steel, &pound;175</option>
-            <option value="neon green|195">Neon green, &pound;195</option>
-            <option value="fuchsia pink|195">Fuchsia pink, &pound;195</option>
-            <option value="orange|195">Orange, &pound;195</option>
-            <option value="red|195">Red, &pound;195</option>
-          </select>
-          <div class="swatches" aria-hidden="true"><span style="background:#39ff14"></span><span style="background:#ff1dce"></span><span style="background:#ff6a00"></span><span style="background:#ff1a1a"></span></div>
-          <div class="pc-foot"><span class="pc-price">From &pound;175</span><button class="pc-add" onclick="addSam()">Pre-order</button></div>
-        </div>
-      </div>
-
-      <div class="pc" id="uv-humming-bird">
-        <div class="pc-img">
-          <img src="images/sc-uv-humming-bird.jpg" alt="UV Humming Bird, a steel sculpture, among daffodils" loading="lazy">
-          <span class="pc-badge sold">Sold</span>
-        </div>
-        <div class="pc-info">
-          <div class="pc-name">UV Humming Bird</div>
-          <div class="pc-sub">Reclaimed steel &middot; UV reactive</div>
-          <div class="pc-foot"><span class="pc-price" style="color:var(--fg-muted);">&pound;850</span><button class="pc-add" disabled>Sold</button></div>
-        </div>
-      </div>
-
-    </div>
-
-    <p class="shop-note rv">Balance Works, the larger functional pieces, start at &pound;2,400 and are made to order. <a href="#contact" style="color:var(--accent);text-decoration:none;">Ask about one.</a> International delivery is available, get in touch for a quote before ordering.</p>
-  </div>
-</section>
-
-<hr class="rule">
-
-<!-- ═══════════════ COMMISSIONS ═══════════════ -->
-<section id="commissions">
-  <div class="container comm">
-    <div class="rv">
-      <span class="label">Commissions</span>
-      <h2>Your space.<br>His structure.</h2>
-      <p class="lede">Site-specific work for homes, gardens, offices and public spaces. Every commission starts with a conversation, and the same person who has that conversation sketches it, welds it, finishes it and delivers it.</p>
-
-      <div class="steps">
-        <div class="step"><div class="step-n">01</div><div><h4>Talk</h4><p>Thirty minutes, in person, by phone or on video. The space, the idea, the budget.</p></div></div>
-        <div class="step"><div class="step-n">02</div><div><h4>Sketch and quote</h4><p>Concept drawings, materials, a fixed price, a lead time and deposit terms, all in writing.</p></div></div>
-        <div class="step"><div class="step-n">03</div><div><h4>Build</h4><p>Made by hand in Newbury. Progress photos sent as it comes together.</p></div></div>
-        <div class="step"><div class="step-n">04</div><div><h4>Deliver</h4><p>Smaller pieces tracked and insured. Larger work delivered and installed in person.</p></div></div>
-      </div>
-      <button class="btn btn--solid" id="commBtn" style="margin-top:36px;">Start a commission</button>
-    </div>
-
-    <div class="rv">
-      <span class="label">Where prices start</span>
-      <div class="ptable">
-        <div class="prow"><div><div class="prow-l">Desktop and interior pieces</div><div class="prow-s">Up to 60cm &middot; 4 to 8 weeks</div></div><div class="prow-p">From &pound;850</div></div>
-        <div class="prow"><div><div class="prow-l">Room-scale sculpture</div><div class="prow-s">60cm to 2m &middot; 8 to 16 weeks</div></div><div class="prow-p">From &pound;2,400</div></div>
-        <div class="prow"><div><div class="prow-l">Bespoke commission</div><div class="prow-s">Any specification &middot; timeline agreed</div></div><div class="prow-p">From &pound;8,000</div></div>
-        <div class="prow"><div><div class="prow-l">Corporate and public art</div><div class="prow-s">Large scale &middot; on-site installation</div></div><div class="prow-p">&pound;30k to &pound;120k+</div></div>
-      </div>
-      <p class="comm-note">Every commission is quoted individually. 50% deposit on approval, balance on completion. Payment by PayPal or bank transfer.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ FROM THE BENCH ═══════════════ -->
-<section class="bench">
-  <div class="container">
-    <div class="rv">
-      <span class="label">From the Bench</span>
-      <h2>Everything starts as a pile of parts</h2>
-      <p class="lede">Work in progress, straight off the workshop floor. New photos go up here as pieces come together.</p>
-    </div>
-    <div class="strip rv">
-            <img src="images/sc-bench-01.jpg" alt="Work in progress on the bench" loading="lazy">
-      <img src="images/sc-bench-02.jpg" alt="Work in progress on the bench" loading="lazy">
-      <img src="images/sc-bench-03.jpg" alt="Work in progress on the bench" loading="lazy">
-      <img src="images/sc-bench-04.jpg" alt="Work in progress on the bench" loading="lazy">
-      <img src="images/sc-bench-05.jpg" alt="Work in progress on the bench" loading="lazy">
-      <img src="images/sc-bench-06.jpg" alt="Work in progress on the bench" loading="lazy">
-      <img src="images/sc-bench-07.jpg" alt="Work in progress on the bench" loading="lazy">
-      <img src="images/sc-bench-08.jpg" alt="Work in progress on the bench" loading="lazy">
-      <img src="images/sc-bench-09.jpg" alt="Work in progress on the bench" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ POLICIES ═══════════════ -->
-<section id="policies">
-  <div class="container">
-    <div class="rv">
-      <span class="label">The Small Print</span>
-      <h2>Straight answers</h2>
-    </div>
-    <div class="pol rv">
-
-      <div class="pol-item">
-        <button class="pol-btn" onclick="togglePol(this)">Returns, refunds and your rights</button>
-        <div class="pol-body"><div class="pol-body-in">
-          <h5>Ready-made pieces</h5>
-          <p>Under the Consumer Contracts Regulations 2013 you can cancel an online order for a ready-made sculpture within <strong>14 days of receiving it</strong>, no reason needed. Email art@mrnickpearson.com within that window. Send it back in its original condition, well packed. Return postage is on you unless the piece arrived damaged or wasn't as described. Refunds go back to the original payment method within 14 days of the piece arriving back.</p>
-          <h5>Commissioned and bespoke work</h5>
-          <p>The 14-day cancellation right <strong>does not apply</strong> to work made to your specification (Regulation 28(1)(b)). Deposit terms are confirmed in writing before anything gets cut.</p>
-          <h5>Damage</h5>
-          <p>Every sculpture is stress-tested before it leaves the workshop. Yes, that includes throwing it on the floor. If something arrives damaged in transit, photograph it straight away and get in touch, it will be sorted. Damage that happens after delivery isn't covered, but repair and restoration is always available, just ask.</p>
-          <h5>Statutory rights</h5>
-          <p>Nothing here affects your rights under the Consumer Rights Act 2015. Everything sold must be of satisfactory quality, fit for purpose and as described.</p>
-        </div></div>
-      </div>
-
-      <div class="pol-item">
-        <button class="pol-btn" onclick="togglePol(this)">Privacy</button>
-        <div class="pol-body"><div class="pol-body-in">
-          <h5>Who runs this site</h5>
-          <p>Nick Pearson, sole trader, trading as Pearson Works and MrNickPearson.com, Newbury, Berkshire. Contact: art@mrnickpearson.com</p>
-          <h5>What is collected and why</h5>
-          <ul>
-            <li>Name and email when you use a contact or order form, so a reply can be sent</li>
-            <li>Delivery address and payment reference when you buy something. Card details are handled by PayPal and never stored here</li>
-            <li>Nothing else. No tracking, no advertising cookies, no analytics</li>
-          </ul>
-          <h5>Legal basis (UK GDPR)</h5>
-          <p>Contract, for fulfilling orders. Legitimate interest, for answering enquiries.</p>
-          <h5>Your rights</h5>
-          <p>You can ask to see, correct or delete anything held about you, or object to its use, at any time. Email art@mrnickpearson.com.</p>
-          <h5>How long it's kept</h5>
-          <p>Order records for 7 years (HMRC). Enquiries for 12 months.</p>
-          <h5>ICO registration</h5>
-          <p>Registered with the Information Commissioner's Office, reference ZC095232.</p>
-        </div></div>
-      </div>
-
-      <div class="pol-item">
-        <button class="pol-btn" onclick="togglePol(this)">Cookies</button>
-        <div class="pol-body"><div class="pol-body-in">
-          <p>This site stores two things in your browser: your basket, and whether you prefer dark or light mode. Both stay on your device and are never sent anywhere. No advertising or tracking cookies are used. If you pay through PayPal, PayPal sets its own cookies under its own privacy policy.</p>
-        </div></div>
-      </div>
-
-      <div class="pol-item">
-        <button class="pol-btn" onclick="togglePol(this)">Delivery</button>
-        <div class="pol-body"><div class="pol-body-in">
-          <h5>UK</h5>
-          <p>Included in every price. Smaller pieces go Royal Mail Tracked 48 or equivalent. Larger pieces go by art courier. Allow 3 to 7 working days from dispatch.</p>
-          <h5>International</h5>
-          <p>Available. Email for a quote before ordering. Customs and import duties are the buyer's responsibility.</p>
-          <h5>Commission lead times</h5>
-          <p>Small pieces 4 to 8 weeks. Room-scale 8 to 16 weeks. Large-scale and corporate work by agreement.</p>
-        </div></div>
-      </div>
-
-      <div class="pol-item">
-        <button class="pol-btn" onclick="togglePol(this)">Terms</button>
-        <div class="pol-body"><div class="pol-body-in">
-          <ul>
-            <li>All prices in pounds sterling. Not VAT registered, so the price shown is the price paid.</li>
-            <li>Photographs are as accurate as they can be. Every piece is a one-off, so small variations are part of the work.</li>
-            <li>Commissions can be declined at the maker's discretion.</li>
-            <li>Designs, images and writing on this site belong to Nick Pearson. Please don't reproduce them without asking.</li>
-            <li>These terms are governed by the laws of England and Wales.</li>
-          </ul>
-        </div></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<hr class="rule">
-
-<!-- ═══════════════ CONTACT ═══════════════ -->
-<section id="contact">
-  <div class="container ct">
-    <div class="rv">
-      <span class="label">Contact</span>
-      <h2>Say hello</h2>
-      <p class="lede">Buying, commissioning, or just curious. Every message gets a personal reply, usually within 24 hours.</p>
-      <div class="ct-details">
-        <div class="ct-detail"><span class="k">Email</span><span class="v"><a href="mailto:art@mrnickpearson.com">art@mrnickpearson.com</a></span></div>
-        <div class="ct-detail"><span class="k">Workshop</span><span class="v">Newbury, Berkshire. Visits by appointment.</span></div>
-        <div class="ct-detail"><span class="k">Instagram</span><span class="v"><a href="https://www.instagram.com/mrnickpearson" target="_blank" rel="noopener">@mrnickpearson</a></span></div>
-      </div>
-      <div class="side-note" style="margin-top:28px;border-left:2px solid var(--accent);color:var(--fg);font-size:0.86rem;">
-        <strong>Message, don't call.</strong> I don't answer calls from numbers I don't know, and I won't ring back. It isn't personal: a phone call pulls me off a job, a message waits until I've put the grinder down. WhatsApp, email and the form on this page all reach me, and every one of them gets a reply, usually within 24 hours. So please don't phone.
-      </div>
-      <div class="side-note" style="margin-top:16px;">
-        Nick also runs a separate rope art practice.<br>
-        <a href="https://www.freestyleropeart.com" target="_blank" rel="noopener">FreestyleRopeArt.com &rarr;</a>
-      </div>
-    </div>
-
-    <div class="rv">
-      <form id="contactForm" action="https://formspree.io/f/meaejvzl" method="POST" novalidate>
-        <div class="form-2">
-          <div class="form-row"><label for="c-name">Name</label><input type="text" id="c-name" name="name" required autocomplete="name"></div>
-          <div class="form-row"><label for="c-email">Email</label><input type="email" id="c-email" name="email" required autocomplete="email"></div>
-        </div>
-        <div class="form-row">
-          <label for="c-about">What's it about?</label>
-          <select id="c-about" name="about">
-            <option value="buying">Buying a piece</option>
-            <option value="balance-works">Balance Works enquiry</option>
-            <option value="commission">A commission</option>
-            <option value="press">Press or exhibition</option>
-            <option value="other">Something else</option>
-          </select>
-        </div>
-        <div class="form-row"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
-        <input type="hidden" name="_subject" value="SCULPTURE ENQUIRY - MrNickPearson.com">
-        <input type="text" name="_gotcha" style="display:none">
-        <button type="submit" class="submit-btn">Send</button>
-        <p class="form-note">No mailing list, no automated replies.</p>
-      </form>
-      <div class="form-success" id="contactSuccess"><p>Message received.</p><small>A reply will be with you within 24 hours.</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════ FOOTER ═══════════════ -->
-<footer>
-  <div class="container">
-    <div class="ft">
-      <span>&copy; 2026 Nick Pearson</span>
-      <div class="ft-links">
-        <a href="/">Hub</a>
-        <a href="#shop">Shop</a>
-        <a href="#policies">Policies</a>
-        <a href="https://www.freestyleropeart.com" target="_blank" rel="noopener">Rope Art</a>
-      </div>
-    </div>
-    <p class="ft-small">Nick Pearson, sole trader, Newbury, Berkshire. ICO registration ZC095232.</p>
-  </div>
-</footer>
-
-<!-- ═══════════════ CART DRAWER ═══════════════ -->
-<div class="drawer-bg" id="drawerBg"></div>
-<aside class="drawer" id="drawer" aria-label="Basket">
-  <div class="drawer-head"><h3>Basket</h3><button class="close-x" id="drawerClose" aria-label="Close basket">&times;</button></div>
-  <div class="drawer-body" id="cartItems"></div>
-  <div class="drawer-foot">
-    <div class="cart-total"><span class="label">Total</span><span id="cartTotal">&pound;0</span></div>
-    <button class="submit-btn" id="orderBtn">Send order request</button>
-    <div id="paypal-container"></div>
-    <p class="cart-how">You'll get a PayPal invoice by email within 24 hours. Nothing is charged until you approve it. UK delivery included.</p>
-  </div>
-</aside>
-
-<!-- ═══════════════ ORDER MODAL ═══════════════ -->
-<div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true">
-  <div class="modal">
-    <button class="close-x" data-close="orderModal" aria-label="Close">&times;</button>
-    <h3>Order request</h3>
-    <p class="modal-intro" id="orderSummary"></p>
-    <form id="orderForm" action="https://formspree.io/f/meaejvzl" method="POST" novalidate>
-      <div class="form-2">
-        <div class="form-row"><label for="o-name">Name</label><input type="text" id="o-name" name="name" required autocomplete="name"></div>
-        <div class="form-row"><label for="o-email">Email</label><input type="email" id="o-email" name="email" required autocomplete="email"></div>
-      </div>
-      <div class="form-row"><label for="o-postcode">Delivery postcode</label><input type="text" id="o-postcode" name="postcode" autocomplete="postal-code"></div>
-      <div class="form-row"><label for="o-msg">Anything to add? (optional)</label><textarea id="o-msg" name="message" style="min-height:80px;"></textarea></div>
-      <input type="hidden" name="basket" id="orderBasket">
-      <input type="hidden" name="_subject" value="SCULPTURE ORDER REQUEST - MrNickPearson.com">
-      <input type="text" name="_gotcha" style="display:none">
-      <button type="submit" class="submit-btn">Send order request</button>
-      <p class="form-note">A PayPal invoice follows by email. Approve it and the piece is yours.</p>
-    </form>
-    <div class="form-success" id="orderSuccess"><p>Order request received.</p><small>Your invoice will be with you within 24 hours.</small></div>
-  </div>
-</div>
-
-<!-- ═══════════════ COMMISSION MODAL ═══════════════ -->
-<div class="modal-overlay" id="commModal" role="dialog" aria-modal="true">
-  <div class="modal">
-    <button class="close-x" data-close="commModal" aria-label="Close">&times;</button>
-    <h3>Start a commission</h3>
-    <p class="modal-intro">A few details and the conversation starts. No obligation at this stage.</p>
-    <form id="commForm" action="https://formspree.io/f/mvkzpdqd" method="POST" novalidate>
-      <div class="form-2">
-        <div class="form-row"><label for="k-name">Name</label><input type="text" id="k-name" name="name" required autocomplete="name"></div>
-        <div class="form-row"><label for="k-email">Email</label><input type="email" id="k-email" name="email" required autocomplete="email"></div>
-      </div>
-      <div class="form-row"><label for="k-phone">Phone (optional)</label><input type="tel" id="k-phone" name="phone" autocomplete="tel"></div>
-      <div class="form-2">
-        <div class="form-row">
-          <label for="k-where">Where will it live?</label>
-          <select id="k-where" name="location">
-            <option value="indoor-home">Indoors, at home</option>
-            <option value="garden">Garden or outdoors</option>
-            <option value="office">Office or commercial</option>
-            <option value="public">Public space</option>
-            <option value="unsure">Not sure yet</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="k-budget">Budget</label>
-          <select id="k-budget" name="budget">
-            <option value="850-2400">&pound;850 to &pound;2,400</option>
-            <option value="2400-8000">&pound;2,400 to &pound;8,000</option>
-            <option value="8000-30000">&pound;8,000 to &pound;30,000</option>
-            <option value="30000+">&pound;30,000 and up</option>
-            <option value="unsure">Need guidance</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-row"><label for="k-msg">The idea</label><textarea id="k-msg" name="message" required placeholder="What's the space like, what do you have in mind, any rough size?"></textarea></div>
-      <input type="hidden" name="_subject" value="COMMISSION ENQUIRY - MrNickPearson.com">
-      <input type="text" name="_gotcha" style="display:none">
-      <button type="submit" class="submit-btn">Send</button>
-      <p class="form-note">Reply within 24 hours to arrange a call.</p>
-    </form>
-    <div class="form-success" id="commSuccess"><p>Received.</p><small>Expect a reply within 24 hours to set up a call.</small></div>
-  </div>
-</div>
-
-<!-- ═══════════════ LIGHTBOX ═══════════════ -->
-<div class="lb" id="lightbox">
-  <button class="lb-x" id="lbClose" aria-label="Close">&times;</button>
-  <button class="lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
-  <img id="lbImg" src="" alt="">
-  <button class="lb-next" id="lbNext" aria-label="Next">&#8250;</button>
-</div>
-
-
+  <a class="btn" href="/" style="margin-top:20px">Back to MrNickPearson.com</a>
+</main>
+<footer class="foot"><div class="fine"><a id="mailFoot">Art [at] MrNickPearson.Com</a> &middot; <a href="#mailBtn">Message</a> &#9989; | Please do not call &#128245;<br>&copy; 2026 Nicholas Pearson &middot; <a href="https://ico.org.uk/ESDWebPages/Entry/ZC095232" target="_blank" rel="noopener">ICO ZC095232</a> &middot; <a href="/">MrNickPearson.com</a></div></footer>
 <script>
-  /* ══════════════════════════════════════════════════════════════════════
-     PAYPAL (optional)
-     Leave PAYPAL_CLIENT_ID empty and the basket sends an order request by
-     email, you reply with a PayPal invoice. Paste a live Client ID from
-     developer.paypal.com here and PayPal buttons appear in the basket too.
-     ══════════════════════════════════════════════════════════════════════ */
-  var PAYPAL_CLIENT_ID = "";
-
-
-  /* ── THEME (shared with hub via the same storage key) ──────────────── */
+  // Email put together here, so it is never written plainly in this file
   (function () {
-    var html = document.documentElement, btn = document.getElementById('themeToggle');
-    var icon = document.getElementById('toggleIcon'), label = document.getElementById('toggleLabel');
-    var KEY = 'np-theme';
-    function apply(t) {
-      html.setAttribute('data-theme', t);
-      icon.textContent = t === 'dark' ? '☀' : '☽';
-      label.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
-      try { localStorage.setItem(KEY, t); } catch (e) {}
-    }
-    var initial = 'dark';
-    try {
-      var stored = localStorage.getItem(KEY);
-      if (stored) initial = stored;
-      else if (window.matchMedia('(prefers-color-scheme: light)').matches) initial = 'light';
-    } catch (e) {}
-    apply(initial);
-    btn.addEventListener('click', function () { apply(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
-  }());
-
-
-  /* ── MOBILE MENU ───────────────────────────────────────────────────── */
-  (function () {
-    var m = document.getElementById('mobileMenu');
-    document.getElementById('menuBtn').addEventListener('click', function () { m.classList.add('open'); });
-    document.getElementById('menuClose').addEventListener('click', function () { m.classList.remove('open'); });
-    m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { m.classList.remove('open'); }); });
-  }());
-
-
-  /* ── REVEAL ON SCROLL ──────────────────────────────────────────────── */
-  (function () {
-    var els = document.querySelectorAll('.rv');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.08 });
-    els.forEach(function (e) { io.observe(e); });
-  }());
-
-
-  /* ── POLICIES ACCORDION ────────────────────────────────────────────── */
-  function togglePol(btn) {
-    var item = btn.parentElement, open = item.classList.contains('open');
-    document.querySelectorAll('.pol-item.open').forEach(function (i) { i.classList.remove('open'); });
-    if (!open) item.classList.add('open');
-  }
-
-
-  /* ── LIGHTBOX ──────────────────────────────────────────────────────── */
-  (function () {
-    var imgs = Array.prototype.slice.call(document.querySelectorAll('#gallery img'));
-    var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), idx = 0;
-    function show(i) { idx = (i + imgs.length) % imgs.length; lbImg.src = imgs[idx].src; lbImg.alt = imgs[idx].alt; }
-    function open(i) { show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
-    function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
-    imgs.forEach(function (im, i) { im.parentElement.addEventListener('click', function () { open(i); }); });
-    document.getElementById('lbClose').addEventListener('click', close);
-    document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
-    document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
-    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-    document.addEventListener('keydown', function (e) {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(idx - 1);
-      if (e.key === 'ArrowRight') show(idx + 1);
-    });
-  }());
-
-
-  /* ── MODALS (generic open/close) ───────────────────────────────────── */
-  function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
-  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
-  document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { closeModal(b.getAttribute('data-close')); }); });
-  document.querySelectorAll('.modal-overlay').forEach(function (o) { o.addEventListener('click', function (e) { if (e.target === o) closeModal(o.id); }); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(function (o) { closeModal(o.id); });
-  });
-  document.getElementById('commBtn').addEventListener('click', function () { openModal('commModal'); });
-
-
-  /* ── FORMSPREE AJAX (all three forms) ──────────────────────────────── */
-  function wireForm(formId, successId) {
-    var form = document.getElementById(formId), ok = document.getElementById(successId);
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-        .then(function (r) {
-          if (r.ok) { form.style.display = 'none'; ok.style.display = 'block'; }
-          else return r.json().then(function (j) { alert(j.errors ? j.errors.map(function (x) { return x.message; }).join(', ') : 'Something went wrong, please try again.'); });
-        })
-        .catch(function () { alert('Could not send. Check your connection and try again.'); });
-    });
-  }
-  wireForm('contactForm', 'contactSuccess');
-  wireForm('commForm', 'commSuccess');
-  wireForm('orderForm', 'orderSuccess');
-
-
-  /* ── BASKET ────────────────────────────────────────────────────────── */
-  var cart = [];
-  try { cart = JSON.parse(localStorage.getItem('np-cart') || '[]'); } catch (e) { cart = []; }
-
-  function saveCart() { try { localStorage.setItem('np-cart', JSON.stringify(cart)); } catch (e) {} }
-  function fmt(n) { return '£' + n.toLocaleString('en-GB'); }
-  function cartTotal() { return cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0); }
-
-  function addToCart(id, name, price) {
-    var ex = cart.find(function (i) { return i.id === id; });
-    if (ex) ex.qty += 1; else cart.push({ id: id, name: name, price: price, qty: 1 });
-    saveCart(); renderCart(); openDrawer();
-  }
-  function addGiraffe() {
-    var v = document.getElementById('giraffe-finish').value.split('|');
-    var finish = v[0], price = parseInt(v[1], 10);
-    addToCart('giraffe-' + finish.replace(/\s+/g, '-'), 'Giraffe, ' + finish + (finish === 'raw' ? ' steel' : ''), price);
-  }
-  function addSam() {
-    var v = document.getElementById('sam-finish').value.split('|');
-    var finish = v[0], price = parseInt(v[1], 10);
-    addToCart('sam-the-spider-' + finish.replace(/\s+/g, '-'), 'Sam the Spider, ' + (finish === 'raw' ? 'raw stainless steel' : finish) + ' (pre-order)', price);
-  }
-  function removeFromCart(id) { cart = cart.filter(function (i) { return i.id !== id; }); saveCart(); renderCart(); }
-
-  function renderCart() {
-    var box = document.getElementById('cartItems'), count = 0;
-    cart.forEach(function (i) { count += i.qty; });
-    document.getElementById('cartCount').textContent = count;
-    document.getElementById('cartTotal').textContent = fmt(cartTotal());
-    document.getElementById('orderBtn').disabled = cart.length === 0;
-    document.getElementById('orderBtn').style.opacity = cart.length === 0 ? '0.4' : '1';
-    if (!cart.length) { box.innerHTML = '<p class="cart-empty">Nothing in the basket yet.</p>'; return; }
-    box.innerHTML = cart.map(function (i) {
-      return '<div class="ci"><div><div class="ci-name">' + i.name + '</div><div class="ci-meta">' + fmt(i.price) + (i.qty > 1 ? ' × ' + i.qty : '') + '</div></div>' +
-             '<button class="ci-rm" onclick="removeFromCart(\'' + i.id + '\')">Remove</button></div>';
-    }).join('');
-    renderPayPal();
-  }
-
-  var drawer = document.getElementById('drawer'), drawerBg = document.getElementById('drawerBg');
-  function openDrawer() { drawer.classList.add('open'); drawerBg.classList.add('open'); }
-  function closeDrawer() { drawer.classList.remove('open'); drawerBg.classList.remove('open'); }
-  document.getElementById('cartBtn').addEventListener('click', openDrawer);
-  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
-  drawerBg.addEventListener('click', closeDrawer);
-
-  document.getElementById('orderBtn').addEventListener('click', function () {
-    if (!cart.length) return;
-    var lines = cart.map(function (i) { return i.name + (i.qty > 1 ? ' x' + i.qty : '') + ' - ' + fmt(i.price * i.qty); });
-    document.getElementById('orderBasket').value = lines.join('\n') + '\nTOTAL: ' + fmt(cartTotal());
-    document.getElementById('orderSummary').innerHTML = lines.join('<br>') + '<br><strong style="color:var(--fg)">Total ' + fmt(cartTotal()) + '</strong>, UK delivery included.';
-    closeDrawer(); openModal('orderModal');
-  });
-
-  /* PayPal buttons, only if a Client ID has been set */
-  var paypalLoaded = false;
-  function renderPayPal() {
-    if (!PAYPAL_CLIENT_ID) return;
-    if (!paypalLoaded) {
-      paypalLoaded = true;
-      var s = document.createElement('script');
-      s.src = 'https://www.paypal.com/sdk/js?client-id=' + PAYPAL_CLIENT_ID + '&currency=GBP&intent=capture';
-      s.onload = renderPayPal; document.head.appendChild(s); return;
-    }
-    if (!window.paypal) return;
-    var box = document.getElementById('paypal-container'); box.innerHTML = '';
-    if (!cart.length) return;
-    paypal.Buttons({
-      style: { layout: 'vertical', color: 'black', shape: 'rect', label: 'pay' },
-      createOrder: function (d, a) {
-        return a.order.create({ purchase_units: [{ description: cart.map(function (i) { return i.name + ' x' + i.qty; }).join(', '), amount: { currency_code: 'GBP', value: cartTotal().toFixed(2) } }] });
-      },
-      onApprove: function (d, a) {
-        return a.order.capture().then(function () { cart = []; saveCart(); renderCart(); closeDrawer(); alert('Thank you. Payment received, confirmation is on its way by email.'); });
-      }
-    }).render('#paypal-container');
-  }
-
-  renderCart();
+    var a = ['art', 'mrnickpearson.com'].join('@'), b = $('mailBtn'), f = $('mailFoot');
+    function $(id) { return document.getElementById(id); }
+    b.href = f.href = 'mailto:' + a; var shown = ['Art', 'MrNickPearson.Com'].join('@');
+    b.textContent = 'Email ' + shown; f.textContent = shown;
+    // Colour button: Charcoal, White, Black (same choice as the rest of the site)
+    var T = ['dark', 'light', 'black'], I = { dark: '\u263E', light: '\u2600', black: '\u25CF' }, h = document.documentElement, t = $('themeBtn');
+    function paint() { t.textContent = I[h.getAttribute('data-theme')]; }
+    t.onclick = function () { var n = T[(T.indexOf(h.getAttribute('data-theme')) + 1) % 3]; h.setAttribute('data-theme', n); try { localStorage.setItem('np-theme', n); } catch (e) {} paint(); };
+    paint();
+  })();
 </script>
 </body>
 </html>
