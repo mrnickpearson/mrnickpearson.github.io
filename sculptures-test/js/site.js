@@ -402,6 +402,8 @@
       return '✅ ' + c.getAttribute('data-title') + ': ' + c.getAttribute('data-text');
     }).join('\n\n')];
   }
+  // Cash pieces: the Stripe link cell on the SITE tab says cash
+  function isCash(opt) { return !!opt && /^\s*cash\s*$/i.test(String(opt.stripe || '')); }
   function spec(k, v) { return '<div class="spec"><small>' + esc(k) + '</small><span>' + esc(v) + '</span></div>'; }
 
   // Collection times for the next two weeks, from collectionTimes on the Settings tab
@@ -480,7 +482,7 @@
       var ticks = tickHTML('t1', T('ticks-01'), T('ticks-02')) +
         (outdoor.length ? tickHTML('t2', T('ticks-03'), outdoor.join(' ')) : '') +
         tickHTML('t3', T('ticks-05'), T('ticks-06')) +
-        tickHTML('t4', T('ticks-07'), T('ticks-08')) +
+        tickHTML('t4', T('ticks-07'), isCash(opt) ? T('ticks-14') : T('ticks-08')) +
         (p.delivery ? tickHTML('t5', T('ticks-09'), T('ticks-10')) : '');
       var n = 3 + (outdoor.length ? 1 : 0) + (p.delivery ? 1 : 0);
       var heads = parts('sheet-07'), head = n === 3 ? (heads[1] || heads[0]) : (heads[0] || '').replace(/\bfour\b/, ['', '', '', 'three', 'four', 'five'][n]);
@@ -493,8 +495,8 @@
       buyArea = optBtns + '<form class="ticks" id="buyForm" novalidate><h4>' + esc(head) + '</h4>' + ticks + collect +
         '<div class="fields"><input class="field" name="name" placeholder="' + esc(formQuestion('contact', 'name', 'Your name')) + '" autocomplete="name">' +
         '<input class="field" name="email" type="email" placeholder="' + esc(formQuestion('contact', 'email', 'Your email')) + '" autocomplete="email"></div>' + TRAPS +
-        '<button class="buy" type="submit" id="buyBtn" disabled>' + esc(T('sheet-08').replace('£X', price)) + '</button>' +
-        '<p class="note">' + esc(T('sheet-09')) + '</p><div class="msg hidden" id="buyMsg" role="status"></div></form>';
+        '<button class="buy" type="submit" id="buyBtn" disabled>' + esc(T(isCash(opt) ? 'sheet-19' : 'sheet-08').replace('£X', price)) + '</button>' +
+        '<p class="note">' + esc(T(isCash(opt) ? 'sheet-18' : 'sheet-09')) + '</p><div class="msg hidden" id="buyMsg" role="status"></div></form>';
     }
 
     $('sheet').innerHTML =
@@ -583,9 +585,13 @@
     var payload = { ref: ref, code: p.code, piece: p.name, option: opt ? opt.label : '', price: opt ? opt.price : '',
       name: form.name.value.trim(), email: form.email.value.trim(), ticks: tickBlock(form) };
     if (slot) payload.collection = slot;
-    record('order started - not paid yet', payload).then(function (ok) {
+    var cash = isCash(opt);
+    record(cash ? 'reserved - pay cash on collection' : 'order started - not paid yet', payload).then(function (ok) {
       if (ok === false) throw new Error('not sent');
-      if (opt && opt.stripe) {
+      if (cash) {
+        msg.innerHTML = linkify(T('sheet-17').replace('(reference)', ref));
+        show(msg, true); btn.textContent = label;
+      } else if (opt && opt.stripe) {
         location.href = opt.stripe + (opt.stripe.indexOf('?') > -1 ? '&' : '?') +
           'client_reference_id=' + encodeURIComponent(ref) + '&prefilled_email=' + encodeURIComponent(payload.email);
       } else {
