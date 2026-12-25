@@ -37,6 +37,8 @@
   <!-- Tells phone browsers this page has its own dark and light colours, so they do not force-darken it -->
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#141414" id="themeColor">
+  <!-- Tidies the address bar: /sculptures/index.html shows as /sculptures/ (no reload) -->
+  <script>if (/\/index\.html$/.test(location.pathname)) { try { history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash); } catch (e) {} }</script>
   <title>Sculpture - Nicholas Pearson</title>
   <meta name="description" content="Handmade sculpture by Nicholas Pearson, Newbury. Creatures made mostly from reclaimed steel, surgical instruments and timber.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
