@@ -302,7 +302,7 @@
       "code": "WOO-REINDEER-A",
       "name": "Reindeer A",
       "subtitle": "Logs and twigs, green antlers",
-      "status": "available",
+      "status": "sold",
       "edition": "One of one",
       "materials": [
         "logs"
@@ -343,7 +343,7 @@
       "code": "WOO-REINDEER-B",
       "name": "Reindeer B",
       "subtitle": "Logs and twigs, tall",
-      "status": "available",
+      "status": "sold",
       "edition": "One of one",
       "materials": [
         "logs"

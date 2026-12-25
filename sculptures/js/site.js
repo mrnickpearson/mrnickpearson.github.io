@@ -1,5 +1,5 @@
 /* =====================================================================
-   MrNickPearson.com - SCULPTURE TEST SITE - SCRIPT (js/site.js)
+   MrNickPearson.com - SCULPTURE SHOP - SCRIPT (js/site.js)
    Build 2, 8 Dec 2026.
    ---------------------------------------------------------------------
    Plain JavaScript, no libraries, so it keeps working without updates.

@@ -133,8 +133,8 @@ def photos_in(folder):
 def main():
     if not os.path.isdir(SCULPTURE_IMAGES):
         stop("Can't find the _ Sculpture Images folder:\n  " + SCULPTURE_IMAGES)
-    img_dir = os.path.join(WEBSITE_FOLDER, "sculptures-test", "img")
-    data_dir = os.path.join(WEBSITE_FOLDER, "sculptures-test", "data")
+    img_dir = os.path.join(WEBSITE_FOLDER, "sculptures", "img")
+    data_dir = os.path.join(WEBSITE_FOLDER, "sculptures", "data")
     if not os.path.isdir(img_dir):
         stop("Can't find the website folder:\n  " + WEBSITE_FOLDER + "\nSee the READ FIRST file for the one-off setup.")
     backup_pieces = os.path.join(WEBSITE_FILES, "Sculpture photos")
@@ -219,8 +219,8 @@ def main():
         print("\nTest run finished (nothing uploaded): " + summary)
         return
     print("\nUploading to GitHub...")
-    subprocess.run(["git", "-C", WEBSITE_FOLDER, "add", "-A", "sculptures-test/img", "sculptures-test/data/photos.json",
-                    "sculptures-test/data/gallery-extra.json"], check=False)
+    subprocess.run(["git", "-C", WEBSITE_FOLDER, "add", "-A", "sculptures/img", "sculptures/data/photos.json",
+                    "sculptures/data/gallery-extra.json"], check=False)
     subprocess.run(["git", "-C", WEBSITE_FOLDER, "commit", "-m", "Photos added: " + summary], check=False)
     r = subprocess.run(["git", "-C", WEBSITE_FOLDER, "push"], check=False)
     print("\nDone: " + summary)
